@@ -1,0 +1,69 @@
+import { Button } from "@/components/ui/button"
+import { ArrowRight, Sparkles } from "lucide-react"
+
+export function Hero() {
+  return (
+    <section className="relative py-20 lg:py-32 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
+                <Sparkles className="h-4 w-4" />
+                {"Expert-Approved Activities"}
+              </div>
+              <h1 className="text-4xl lg:text-6xl font-bold text-balance leading-tight">
+                {"Unlock Your Child's "}
+                <span className="text-primary">{"Creative Potential"}</span>
+                {" Through Messy Play"}
+              </h1>
+              <p className="text-xl text-muted-foreground text-pretty leading-relaxed">
+                {
+                  "Discover safe, educational, and incredibly fun messy play activities designed by experts for children aged 6 months to 5 years. Watch your little ones learn, grow, and explore through hands-on sensory experiences."
+                }
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button size="lg" className="text-lg px-8 py-6">
+                {"Explore Activities"}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+                {"Free Resources"}
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">{"500+"}</div>
+                <div className="text-sm text-muted-foreground">{"Activities"}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">{"50K+"}</div>
+                <div className="text-sm text-muted-foreground">{"Happy Families"}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">{"100%"}</div>
+                <div className="text-sm text-muted-foreground">{"Safe & Tested"}</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20 p-8">
+              <img
+                src="/placeholder-mbg0p.png"
+                alt="Happy child enjoying messy play with colorful paints"
+                className="w-full h-full object-cover rounded-2xl"
+              />
+            </div>
+            <div className="absolute -top-4 -right-4 bg-accent text-accent-foreground p-4 rounded-full shadow-lg">
+              <Sparkles className="h-8 w-8" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
