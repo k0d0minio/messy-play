@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Sparkles } from "lucide-react"
+import Link from "next/link"
 
 export function Hero() {
   return (
@@ -25,13 +26,28 @@ export function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="text-lg px-8 py-6">
-                {"Explore Activities"}
-                <ArrowRight className="ml-2 h-5 w-5" />
+              <Button size="lg" className="text-lg px-8 py-6" asChild>
+                <a href="#activities">
+                  {"Explore Activities"}
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </a>
               </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
-                {"Free Resources"}
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent" asChild>
+                <a href="#resources">{"Free Resources"}</a>
               </Button>
+            </div>
+
+            <div className="bg-primary/5 rounded-xl p-4 border border-primary/20">
+              <p className="text-sm text-muted-foreground mb-2">Planning a birthday party?</p>
+              <Link href="/birthday-parties">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
+                >
+                  View Birthday Party Packages
+                </Button>
+              </Link>
             </div>
 
             <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
@@ -53,7 +69,7 @@ export function Hero() {
           <div className="relative">
             <div className="aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-accent/20 p-8">
               <img
-                src="/placeholder-mbg0p.png"
+                src="/happy-child-enjoying-messy-play-with-colorful-pain.jpg"
                 alt="Happy child enjoying messy play with colorful paints"
                 className="w-full h-full object-cover rounded-2xl"
               />

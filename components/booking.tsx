@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calendar, Users, Building2, Heart } from "lucide-react"
+import Link from "next/link"
 
 const bookingOptions = [
   {
@@ -9,6 +10,7 @@ const bookingOptions = [
     description: "Make your child's special day unforgettable with our messy play birthday experiences",
     features: ["Age-appropriate activities", "All materials provided", "Easy cleanup", "2-hour sessions"],
     price: "Starting from $150",
+    href: "/birthday-parties", // Added link to birthday parties page
   },
   {
     icon: Users,
@@ -16,6 +18,7 @@ const bookingOptions = [
     description: "Perfect for playdates, family gatherings, or any celebration that needs extra fun",
     features: ["Customizable activities", "Group discounts available", "Flexible timing", "Indoor/outdoor options"],
     price: "Starting from $120",
+    href: "#contact", // Added placeholder link
   },
   {
     icon: Heart,
@@ -23,6 +26,7 @@ const bookingOptions = [
     description: "Relax and recharge while we keep your little ones engaged with supervised messy play",
     features: ["Extended sessions", "Quiet space for moms", "Healthy snacks included", "Professional supervision"],
     price: "Starting from $200",
+    href: "#contact", // Added placeholder link
   },
   {
     icon: Building2,
@@ -30,6 +34,7 @@ const bookingOptions = [
     description: "Family-friendly corporate events that keep children entertained while parents network",
     features: ["Professional setup", "Corporate packages", "Team building activities", "Flexible locations"],
     price: "Contact for pricing",
+    href: "#contact", // Added placeholder link
   },
 ]
 
@@ -72,9 +77,17 @@ export function Booking() {
                   </ul>
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-primary">{option.price}</span>
-                    <Button size="sm" className="bg-primary hover:bg-primary/90">
-                      Book Now
-                    </Button>
+                    {option.href.startsWith("/") ? (
+                      <Link href={option.href}>
+                        <Button size="sm" className="bg-primary hover:bg-primary/90">
+                          Book Now
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Button size="sm" className="bg-primary hover:bg-primary/90">
+                        Book Now
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Baby, Smile, Zap, Rocket } from "lucide-react"
+import Link from "next/link"
 
 const ageGroups = [
   {
@@ -56,6 +57,8 @@ export function AgeGroups() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {ageGroups.map((group, index) => {
             const IconComponent = group.icon
+            const slug = group.title.toLowerCase().replace(/\s+/g, "-")
+
             return (
               <Card
                 key={index}
@@ -85,9 +88,11 @@ export function AgeGroups() {
                       ))}
                     </ul>
                   </div>
-                  <Button variant="outline" className="w-full bg-transparent">
-                    {"Explore {group.title} Activities".replace("{group.title}", group.title)}
-                  </Button>
+                  <Link href={`/activities/${slug}`}>
+                    <Button variant="outline" className="w-full bg-transparent">
+                      {"Explore {group.title} Activities".replace("{group.title}", group.title)}
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             )
