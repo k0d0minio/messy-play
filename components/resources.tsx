@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { BookOpen, Download, Video, Users } from "lucide-react"
+import Link from "next/link"
 
 const resources = [
   {
@@ -53,6 +54,14 @@ export function Resources() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {resources.map((resource, index) => {
             const IconComponent = resource.icon
+            const linkMap: Record<string, string> = {
+              "Download Guides": "/resources/activity-guides",
+              "Get Checklists": "/resources/safety-checklists",
+              "Watch Videos": "/resources/video-tutorials",
+              "Join Community": "/resources/community",
+            }
+            const resourceLink = linkMap[resource.cta] || "#"
+
             return (
               <Card
                 key={index}
@@ -68,9 +77,11 @@ export function Resources() {
                   <CardDescription className="leading-relaxed">{resource.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full bg-transparent">
-                    {resource.cta}
-                  </Button>
+                  <Link href={resourceLink}>
+                    <Button variant="outline" className="w-full bg-transparent">
+                      {resource.cta}
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             )

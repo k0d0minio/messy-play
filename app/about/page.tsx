@@ -5,6 +5,7 @@ import { OurStory } from "@/components/our-story"
 import { OurMission } from "@/components/our-mission"
 import { MeetTheTeam } from "@/components/meet-the-team"
 import { WhyMessyPlay } from "@/components/why-messy-play"
+import { ContactDetails } from "@/components/contact-details"
 import { Newsletter } from "@/components/newsletter"
 
 export default function AboutPage() {
@@ -17,6 +18,7 @@ export default function AboutPage() {
         <WhyMessyPlay />
         <OurMission />
         <MeetTheTeam />
+        <ContactDetails />
         <Newsletter />
       </main>
       <Footer />
