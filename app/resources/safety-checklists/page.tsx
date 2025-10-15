@@ -1,13 +1,22 @@
 "use client"
 
+import { useState } from "react"
 import type React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Download, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react"
+import { Download, ArrowLeft, CheckCircle2, AlertTriangle, CheckCircle, Loader2, AlertCircle } from "lucide-react"
 import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { FormType } from "@/lib/types"
+import { toast } from "sonner"
+
+interface SafetyChecklistFormData {
+  name: string
+  email: string
+}
 
 const checklistsData = [
   {
@@ -176,6 +185,56 @@ const safetyTopics = [
 ]
 
 export default function SafetyChecklistsPage() {
+  const [isSuccess, setIsSuccess] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<SafetyChecklistFormData>()
+
+  const onSubmit = async (data: SafetyChecklistFormData) => {
+    try {
+      const response = await fetch('/api/forms/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: FormType.SAFETY_CHECKLIST,
+          data: data
+        })
+      })
+
+      const result = await response.json()
+      
+      if (result.success) {
+        setIsSuccess(true)
+        toast.success("Safety checklists sent!", {
+          description: "Check your email for download links.",
+          duration: 4000,
+        })
+        reset()
+        
+        setTimeout(() => {
+          setIsSuccess(false)
+        }, 4000)
+      } else {
+        toast.error("Download failed", {
+          description: result.message || "Please check your email and try again.",
+          duration: 5000,
+        })
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      toast.error("Connection error", {
+        description: "Please check your internet connection and try again.",
+        duration: 5000,
+      })
+    }
+  }
+
   const downloadChecklist = (checklist: (typeof checklistsData)[0]) => {
     const content = `${checklist.title}\n${checklist.description}\n\n${checklist.items.map((item, i) => `${i + 1}. ${item}`).join("\n")}\n\n© Messy Play Activities - Safety First!`
     const blob = new Blob([content], { type: "text/plain" })
@@ -267,18 +326,78 @@ export default function SafetyChecklistsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={downloadAllChecklists} className="space-y-4">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Your Name</Label>
-                    <Input id="name" placeholder="Enter your name" required />
+                    <Input 
+                      id="name" 
+                      {...register("name", { required: "Name is required" })}
+                      placeholder="Enter your name"
+                      disabled={isSubmitting}
+                    />
+                    {errors.name && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" placeholder="your@email.com" required />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      {...register("email", { 
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                          message: "Please enter a valid email address"
+                        }
+                      })}
+                      placeholder="your@email.com"
+                      disabled={isSubmitting}
+                    />
+                    {errors.email && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
-                  <Button type="submit" className="w-full" size="lg">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download All Checklists
+                  
+                  {isSuccess && (
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                      <p className="text-sm text-green-700 flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4" />
+                        Successfully submitted! Check your email for download links.
+                      </p>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    type="submit" 
+                    className={`w-full transition-all duration-200 ${
+                      isSuccess ? 'bg-green-500 hover:bg-green-600' : ''
+                    }`}
+                    size="lg"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Preparing Checklists...
+                      </>
+                    ) : isSuccess ? (
+                      <>
+                        <CheckCircle className="mr-2 h-5 w-5" />
+                        Checklists Sent!
+                      </>
+                    ) : (
+                      <>
+                        <Download className="mr-2 h-5 w-5" />
+                        Download All Checklists
+                      </>
+                    )}
                   </Button>
                   <p className="text-sm text-muted-foreground text-center">
                     We respect your privacy. Unsubscribe anytime.

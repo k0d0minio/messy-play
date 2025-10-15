@@ -42,8 +42,8 @@ export function Header() {
               <a href="/#resources" className="text-foreground hover:text-primary transition-colors font-medium">
                 Resources
               </a>
-              <Button variant="default" className="ml-4">
-                Get Started
+              <Button variant="default" className="ml-4" asChild>
+                <a href="/#booking">Get Started</a>
               </Button>
             </div>
           </nav>
@@ -77,8 +77,8 @@ export function Header() {
                 Resources
               </a>
               <div className="px-3 py-2">
-                <Button variant="default" className="w-full">
-                  Get Started
+                <Button variant="default" className="w-full" asChild>
+                  <a href="/#booking">Get Started</a>
                 </Button>
               </div>
             </div>

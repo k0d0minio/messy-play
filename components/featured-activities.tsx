@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Clock, Users, Star } from "lucide-react"
+import Link from "next/link"
 
 const activities = [
   {
@@ -12,6 +13,7 @@ const activities = [
     difficulty: "Easy",
     rating: 4.9,
     image: "/colorful-sensory-bin-with-rainbow-rice-and-pasta--.jpg",
+    link: "/activities/12-24-months",
   },
   {
     title: "Edible Finger Paints",
@@ -21,6 +23,7 @@ const activities = [
     difficulty: "Easy",
     rating: 4.8,
     image: "/placeholder-sdo0q.png",
+    link: "/activities/6-12-months",
   },
   {
     title: "Nature Mud Kitchen",
@@ -30,6 +33,7 @@ const activities = [
     difficulty: "Medium",
     rating: 4.9,
     image: "/placeholder-c8ml4.png",
+    link: "/activities/2-3-years",
   },
   {
     title: "Foam Bubble Science",
@@ -39,6 +43,7 @@ const activities = [
     difficulty: "Medium",
     rating: 4.7,
     image: "/placeholder-1mf66.png",
+    link: "/activities/12-24-months",
   },
 ]
 
@@ -96,8 +101,9 @@ export function FeaturedActivities() {
                 <Button
                   variant="outline"
                   className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors bg-transparent"
+                  asChild
                 >
-                  {"View Activity"}
+                  <Link href={activity.link}>View Activity</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -105,8 +111,8 @@ export function FeaturedActivities() {
         </div>
 
         <div className="text-center mt-12">
-          <Button size="lg" className="px-8">
-            {"View All Activities"}
+          <Button size="lg" className="px-8" asChild>
+            <a href="/#age-groups">View All Activities</a>
           </Button>
         </div>
       </div>

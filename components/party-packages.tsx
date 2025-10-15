@@ -125,7 +125,9 @@ export function PartyPackages() {
                   <p className="text-sm text-muted-foreground italic bg-white/50 p-2 rounded">*{pkg.note}</p>
                 )}
 
-                <Button className="w-full mt-4">Book {pkg.name}</Button>
+                <Button className="w-full mt-4" asChild>
+                  <a href="#booking">Book {pkg.name}</a>
+                </Button>
               </CardContent>
             </Card>
           ))}

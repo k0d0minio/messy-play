@@ -1,3 +1,5 @@
+"use client"
+
 import { Heart } from "lucide-react"
 
 export function Footer() {
@@ -18,22 +20,22 @@ export function Footer() {
             <h4 className="font-semibold">{"Activities"}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/activities/6-12-months" className="hover:text-primary transition-colors">
                   {"6-12 Months"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/activities/12-24-months" className="hover:text-primary transition-colors">
                   {"12-24 Months"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/activities/2-3-years" className="hover:text-primary transition-colors">
                   {"2-3 Years"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/activities/3-5-years" className="hover:text-primary transition-colors">
                   {"3-5 Years"}
                 </a>
               </li>
@@ -44,22 +46,22 @@ export function Footer() {
             <h4 className="font-semibold">{"Resources"}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/resources/safety-checklists" className="hover:text-primary transition-colors">
                   {"Safety Guides"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/resources/activity-guides" className="hover:text-primary transition-colors">
                   {"Activity PDFs"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/resources/video-tutorials" className="hover:text-primary transition-colors">
                   {"Video Tutorials"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/resources/community" className="hover:text-primary transition-colors">
                   {"Parent Community"}
                 </a>
               </li>
@@ -70,22 +72,22 @@ export function Footer() {
             <h4 className="font-semibold">{"Support"}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="/about#contact" className="hover:text-primary transition-colors">
                   {"Contact Us"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="#" className="hover:text-primary transition-colors" onClick={(e) => { e.preventDefault(); alert("FAQ page coming soon!"); }}>
                   {"FAQ"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="#" className="hover:text-primary transition-colors" onClick={(e) => { e.preventDefault(); alert("Privacy policy coming soon!"); }}>
                   {"Privacy Policy"}
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-primary transition-colors">
+                <a href="#" className="hover:text-primary transition-colors" onClick={(e) => { e.preventDefault(); alert("Terms of service coming soon!"); }}>
                   {"Terms of Service"}
                 </a>
               </li>

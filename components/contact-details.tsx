@@ -1,28 +1,73 @@
 "use client"
 
+import { useState } from "react"
 import type React from "react"
 
-import { Mail, Phone, MapPin, Clock, Send, Facebook, Instagram, MessageCircle } from "lucide-react"
+import { Mail, Phone, MapPin, Clock, Send, Facebook, Instagram, MessageCircle, CheckCircle, Loader2, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
-import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { FormType } from "@/lib/types"
+import { toast } from "sonner"
+
+interface ContactFormData {
+  name: string
+  email: string
+  phone: string
+  message: string
+}
 
 export function ContactDetails() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  })
+  const [isSuccess, setIsSuccess] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission
-    console.log("[v0] Contact form submitted:", formData)
-    alert("Thank you for your message! We'll get back to you soon.")
-    setFormData({ name: "", email: "", phone: "", message: "" })
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<ContactFormData>()
+
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      const response = await fetch('/api/forms/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: FormType.CONTACT,
+          data: data
+        })
+      })
+
+      const result = await response.json()
+      
+      if (result.success) {
+        setIsSuccess(true)
+        toast.success("Message sent!", {
+          description: "We'll get back to you soon.",
+          duration: 4000,
+        })
+        reset()
+        
+        setTimeout(() => {
+          setIsSuccess(false)
+        }, 4000)
+      } else {
+        toast.error("Message failed", {
+          description: result.message || "Please try again.",
+          duration: 5000,
+        })
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      toast.error("Connection error", {
+        description: "Please check your internet connection and try again.",
+        duration: 5000,
+      })
+    }
   }
 
   return (
@@ -152,7 +197,7 @@ export function ContactDetails() {
           <Card className="border-2 border-primary/20">
             <CardContent className="p-6">
               <h3 className="font-semibold text-xl mb-4">Send Us a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
                     Your Name *
@@ -160,12 +205,17 @@ export function ContactDetails() {
                   <Input
                     id="name"
                     type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    {...register("name", { required: "Name is required" })}
                     placeholder="Enter your name"
                     className="w-full"
+                    disabled={isSubmitting}
                   />
+                  {errors.name && (
+                    <p className="text-sm text-red-500 mt-1 flex items-center gap-1">
+                      <AlertCircle className="h-4 w-4" />
+                      {errors.name.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -175,12 +225,23 @@ export function ContactDetails() {
                   <Input
                     id="email"
                     type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    {...register("email", { 
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                        message: "Please enter a valid email address"
+                      }
+                    })}
                     placeholder="your.email@example.com"
                     className="w-full"
+                    disabled={isSubmitting}
                   />
+                  {errors.email && (
+                    <p className="text-sm text-red-500 mt-1 flex items-center gap-1">
+                      <AlertCircle className="h-4 w-4" />
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -190,10 +251,10 @@ export function ContactDetails() {
                   <Input
                     id="phone"
                     type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    {...register("phone")}
                     placeholder="+61 412 345 678"
                     className="w-full"
+                    disabled={isSubmitting}
                   />
                 </div>
 
@@ -203,17 +264,52 @@ export function ContactDetails() {
                   </label>
                   <Textarea
                     id="message"
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    {...register("message", { required: "Message is required" })}
                     placeholder="Tell us about your inquiry..."
                     className="w-full min-h-[120px]"
+                    disabled={isSubmitting}
                   />
+                  {errors.message && (
+                    <p className="text-sm text-red-500 mt-1 flex items-center gap-1">
+                      <AlertCircle className="h-4 w-4" />
+                      {errors.message.message}
+                    </p>
+                  )}
                 </div>
 
-                <Button type="submit" className="w-full" size="lg">
-                  <Send className="mr-2 h-4 w-4" />
-                  Send Message
+                {isSuccess && (
+                  <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                    <p className="text-sm text-green-700 flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4" />
+                      Message sent successfully! We'll get back to you soon.
+                    </p>
+                  </div>
+                )}
+
+                <Button 
+                  type="submit" 
+                  className={`w-full transition-all duration-200 ${
+                    isSuccess ? 'bg-green-500 hover:bg-green-600' : ''
+                  }`}
+                  size="lg"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : isSuccess ? (
+                    <>
+                      <CheckCircle className="mr-2 h-4 w-4" />
+                      Message Sent!
+                    </>
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" />
+                      Send Message
+                    </>
+                  )}
                 </Button>
               </form>
             </CardContent>

@@ -96,8 +96,8 @@ export function Resources() {
                 "Get instant access to our complete starter kit with 20 beginner-friendly activities, safety guides, and cleanup tips."
               }
             </p>
-            <Button size="lg" className="px-8">
-              {"Get Your Free Starter Kit"}
+            <Button size="lg" className="px-8" asChild>
+              <Link href="/resources/activity-guides">Get Your Free Starter Kit</Link>
             </Button>
           </div>
         </div>

@@ -1,8 +1,68 @@
+"use client"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Mail } from "lucide-react"
+import { Mail, CheckCircle, Loader2, AlertCircle } from "lucide-react"
+import { useForm } from "react-hook-form"
+import { FormType } from "@/lib/types"
+import { toast } from "sonner"
+
+interface NewsletterFormData {
+  email: string
+}
 
 export function Newsletter() {
+  const [isSuccess, setIsSuccess] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<NewsletterFormData>()
+
+  const onSubmit = async (data: NewsletterFormData) => {
+    try {
+      const response = await fetch('/api/forms/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: FormType.NEWSLETTER,
+          data: data
+        })
+      })
+
+      const result = await response.json()
+      
+      if (result.success) {
+        setIsSuccess(true)
+        toast.success("Welcome to our newsletter!", {
+          description: "You'll receive our weekly activity ideas soon.",
+          duration: 4000,
+        })
+        reset()
+        
+        setTimeout(() => {
+          setIsSuccess(false)
+        }, 4000)
+      } else {
+        toast.error("Subscription failed", {
+          description: result.message || "Please check your email and try again.",
+          duration: 5000,
+        })
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      toast.error("Connection error", {
+        description: "Please check your internet connection and try again.",
+        duration: 5000,
+      })
+    }
+  }
+
   return (
     <section className="py-20 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,16 +80,57 @@ export function Newsletter() {
           </div>
 
           <div className="max-w-md mx-auto">
-            <div className="flex gap-2">
-              <Input
-                type="email"
-                placeholder="Enter your email address"
-                className="bg-primary-foreground text-foreground border-primary-foreground/20 placeholder:text-muted-foreground"
-              />
-              <Button variant="secondary" className="px-6">
-                {"Subscribe"}
-              </Button>
-            </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
+              <div className="flex gap-2">
+                <div className="flex-1">
+                  <Input
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                        message: "Please enter a valid email address",
+                      },
+                    })}
+                    type="email"
+                    placeholder="your.email@example.com"
+                    className="bg-primary-foreground text-foreground border-primary-foreground/20 placeholder:text-muted-foreground"
+                    disabled={isSubmitting}
+                  />
+                  {errors.email && (
+                    <p className="text-sm text-red-300 mt-1 flex items-center gap-1">
+                      <AlertCircle className="h-4 w-4" />
+                      {errors.email.message}
+                    </p>
+                  )}
+                  {isSuccess && (
+                    <p className="text-sm text-green-300 mt-1 flex items-center gap-1">
+                      <CheckCircle className="h-4 w-4" />
+                      Successfully subscribed!
+                    </p>
+                  )}
+                </div>
+                <Button 
+                  type="submit" 
+                  variant="secondary" 
+                  className="px-6"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Subscribing...
+                    </>
+                  ) : isSuccess ? (
+                    <>
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Subscribed!
+                    </>
+                  ) : (
+                    "Subscribe"
+                  )}
+                </Button>
+              </div>
+            </form>
             <p className="text-sm text-primary-foreground/60 mt-3">
               {"Free forever. Unsubscribe anytime. No spam, we promise!"}
             </p>

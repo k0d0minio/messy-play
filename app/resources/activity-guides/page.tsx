@@ -1,9 +1,20 @@
+"use client"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { BookOpen, Download, ArrowLeft, CheckCircle2 } from "lucide-react"
+import { BookOpen, Download, ArrowLeft, CheckCircle2, CheckCircle, Loader2, AlertCircle } from "lucide-react"
 import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { FormType } from "@/lib/types"
+import { toast } from "sonner"
+
+interface ActivityGuidesFormData {
+  name: string
+  email: string
+}
 
 const guides = [
   {
@@ -54,6 +65,69 @@ const benefits = [
 ]
 
 export default function ActivityGuidesPage() {
+  const [isSuccess, setIsSuccess] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<ActivityGuidesFormData>()
+
+  const onSubmit = async (data: ActivityGuidesFormData) => {
+    try {
+      const response = await fetch('/api/forms/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: FormType.ACTIVITY_GUIDES,
+          data: data
+        })
+      })
+
+      const result = await response.json()
+      
+      if (result.success) {
+        setIsSuccess(true)
+        toast.success("Activity guides sent!", {
+          description: "Check your email for download links.",
+          duration: 4000,
+        })
+        reset()
+        
+        setTimeout(() => {
+          setIsSuccess(false)
+        }, 4000)
+      } else {
+        toast.error("Download failed", {
+          description: result.message || "Please check your email and try again.",
+          duration: 5000,
+        })
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      toast.error("Connection error", {
+        description: "Please check your internet connection and try again.",
+        duration: 5000,
+      })
+    }
+  }
+
+  const downloadGuide = (guide: typeof guides[0]) => {
+    const content = `${guide.title}\n${guide.description}\n\nAge Range: ${guide.ageRange}\nPages: ${guide.pages}\n\n© Messy Play Activities - Expert-Approved Activities!`
+    const blob = new Blob([content], { type: "text/plain" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `${guide.title.replace(/[^a-z0-9]/gi, "-").toLowerCase()}.txt`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -97,18 +171,78 @@ export default function ActivityGuidesPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="space-y-4">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Your Name</Label>
-                    <Input id="name" placeholder="Enter your name" />
+                    <Input 
+                      id="name" 
+                      {...register("name", { required: "Name is required" })}
+                      placeholder="Enter your name"
+                      disabled={isSubmitting}
+                    />
+                    {errors.name && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" placeholder="your@email.com" />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      {...register("email", { 
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                          message: "Please enter a valid email address"
+                        }
+                      })}
+                      placeholder="your@email.com"
+                      disabled={isSubmitting}
+                    />
+                    {errors.email && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
-                  <Button type="submit" className="w-full" size="lg">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download All Guides
+                  
+                  {isSuccess && (
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                      <p className="text-sm text-green-700 flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4" />
+                        Successfully submitted! Check your email for download links.
+                      </p>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    type="submit" 
+                    className={`w-full transition-all duration-200 ${
+                      isSuccess ? 'bg-green-500 hover:bg-green-600' : ''
+                    }`}
+                    size="lg"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Preparing Guides...
+                      </>
+                    ) : isSuccess ? (
+                      <>
+                        <CheckCircle className="mr-2 h-5 w-5" />
+                        Guides Sent!
+                      </>
+                    ) : (
+                      <>
+                        <Download className="mr-2 h-5 w-5" />
+                        Download All Guides
+                      </>
+                    )}
                   </Button>
                   <p className="text-sm text-muted-foreground text-center">
                     We respect your privacy. Unsubscribe anytime.
@@ -136,7 +270,11 @@ export default function ActivityGuidesPage() {
                       <span className="font-medium">Pages:</span>
                       <span>{guide.pages}</span>
                     </div>
-                    <Button variant="outline" className="w-full bg-transparent">
+                    <Button 
+                      variant="outline" 
+                      className="w-full bg-transparent"
+                      onClick={() => downloadGuide(guide)}
+                    >
                       <Download className="mr-2 h-4 w-4" />
                       Download Guide
                     </Button>

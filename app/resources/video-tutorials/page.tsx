@@ -131,12 +131,11 @@ export default function VideoTutorialsPage() {
             </CardHeader>
             <CardContent>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="flex-1">
-                  <Play className="mr-2 h-5 w-5" />
-                  Start Free Trial
+                <Button size="lg" className="flex-1" asChild>
+                  <a href="/about#contact">Start Free Trial</a>
                 </Button>
-                <Button size="lg" variant="outline" className="flex-1 bg-transparent">
-                  View Pricing
+                <Button size="lg" variant="outline" className="flex-1 bg-transparent" asChild>
+                  <a href="/about#contact">View Pricing</a>
                 </Button>
               </div>
             </CardContent>
@@ -166,7 +165,11 @@ export default function VideoTutorialsPage() {
                         <CardDescription className="text-base leading-relaxed">{video.description}</CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <Button variant="outline" className="w-full bg-transparent">
+                        <Button 
+                          variant="outline" 
+                          className="w-full bg-transparent"
+                          onClick={() => alert("Video coming soon! Contact us for early access.")}
+                        >
                           <Play className="mr-2 h-4 w-4" />
                           Watch Video
                         </Button>

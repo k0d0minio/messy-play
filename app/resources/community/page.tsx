@@ -1,10 +1,22 @@
+"use client"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Users, ArrowLeft, MessageCircle, Heart, Share2, Calendar, CheckCircle2 } from "lucide-react"
+import { Users, ArrowLeft, MessageCircle, Heart, Share2, Calendar, CheckCircle2, CheckCircle, Loader2, AlertCircle } from "lucide-react"
 import Link from "next/link"
+import { useForm } from "react-hook-form"
+import { FormType } from "@/lib/types"
+import { toast } from "sonner"
+
+interface CommunityFormData {
+  name: string
+  email: string
+  bio: string
+}
 
 const communityFeatures = [
   {
@@ -66,6 +78,55 @@ const benefits = [
 ]
 
 export default function CommunityPage() {
+  const [isSuccess, setIsSuccess] = useState(false)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<CommunityFormData>()
+
+  const onSubmit = async (data: CommunityFormData) => {
+    try {
+      const response = await fetch('/api/forms/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: FormType.COMMUNITY,
+          data: data
+        })
+      })
+
+      const result = await response.json()
+      
+      if (result.success) {
+        setIsSuccess(true)
+        toast.success("Welcome to our community!", {
+          description: "You'll receive an invitation email shortly.",
+          duration: 4000,
+        })
+        reset()
+        
+        setTimeout(() => {
+          setIsSuccess(false)
+        }, 4000)
+      } else {
+        toast.error("Join failed", {
+          description: result.message || "Please try again.",
+          duration: 5000,
+        })
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      toast.error("Connection error", {
+        description: "Please check your internet connection and try again.",
+        duration: 5000,
+      })
+    }
+  }
   return (
     <div className="min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -133,26 +194,88 @@ export default function CommunityPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="space-y-4">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Your Name</Label>
-                    <Input id="name" placeholder="Enter your name" />
+                    <Input 
+                      id="name" 
+                      {...register("name", { required: "Name is required" })}
+                      placeholder="Enter your name"
+                      disabled={isSubmitting}
+                    />
+                    {errors.name && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" placeholder="your@email.com" />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      {...register("email", { 
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                          message: "Please enter a valid email address"
+                        }
+                      })}
+                      placeholder="your@email.com"
+                      disabled={isSubmitting}
+                    />
+                    {errors.email && (
+                      <p className="text-sm text-red-500 flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4" />
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="bio">Tell us about yourself (optional)</Label>
                     <Textarea
                       id="bio"
+                      {...register("bio")}
                       placeholder="Share a bit about your family and why you're interested in messy play..."
                       rows={4}
+                      disabled={isSubmitting}
                     />
                   </div>
-                  <Button type="submit" className="w-full" size="lg">
-                    <Users className="mr-2 h-5 w-5" />
-                    Join Community
+                  
+                  {isSuccess && (
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                      <p className="text-sm text-green-700 flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4" />
+                        Successfully joined! Check your email for invitation.
+                      </p>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    type="submit" 
+                    className={`w-full transition-all duration-200 ${
+                      isSuccess ? 'bg-green-500 hover:bg-green-600' : ''
+                    }`}
+                    size="lg"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Joining...
+                      </>
+                    ) : isSuccess ? (
+                      <>
+                        <CheckCircle className="mr-2 h-5 w-5" />
+                        Joined!
+                      </>
+                    ) : (
+                      <>
+                        <Users className="mr-2 h-5 w-5" />
+                        Join Community
+                      </>
+                    )}
                   </Button>
                   <p className="text-sm text-muted-foreground text-center">Free to join. No credit card required.</p>
                 </form>
@@ -187,7 +310,11 @@ export default function CommunityPage() {
               ))}
             </div>
             <div className="text-center mt-8">
-              <Button size="lg" variant="outline">
+              <Button 
+                size="lg" 
+                variant="outline"
+                onClick={() => alert("Community forum coming soon! Join our mailing list to be notified.")}
+              >
                 View All Topics
               </Button>
             </div>

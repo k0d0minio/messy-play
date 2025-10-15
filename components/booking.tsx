@@ -10,7 +10,7 @@ const bookingOptions = [
     description: "Make your child's special day unforgettable with our messy play birthday experiences",
     features: ["Age-appropriate activities", "All materials provided", "Easy cleanup", "2-hour sessions"],
     price: "Starting from $150",
-    href: "/birthday-parties", // Added link to birthday parties page
+    href: "/birthday-parties",
   },
   {
     icon: Users,
@@ -18,7 +18,7 @@ const bookingOptions = [
     description: "Perfect for playdates, family gatherings, or any celebration that needs extra fun",
     features: ["Customizable activities", "Group discounts available", "Flexible timing", "Indoor/outdoor options"],
     price: "Starting from $120",
-    href: "#contact", // Added placeholder link
+    href: "/about#contact",
   },
   {
     icon: Heart,
@@ -26,7 +26,7 @@ const bookingOptions = [
     description: "Relax and recharge while we keep your little ones engaged with supervised messy play",
     features: ["Extended sessions", "Quiet space for moms", "Healthy snacks included", "Professional supervision"],
     price: "Starting from $200",
-    href: "#contact", // Added placeholder link
+    href: "/about#contact",
   },
   {
     icon: Building2,
@@ -34,7 +34,7 @@ const bookingOptions = [
     description: "Family-friendly corporate events that keep children entertained while parents network",
     features: ["Professional setup", "Corporate packages", "Team building activities", "Flexible locations"],
     price: "Contact for pricing",
-    href: "#contact", // Added placeholder link
+    href: "/about#contact",
   },
 ]
 
@@ -84,8 +84,8 @@ export function Booking() {
                         </Button>
                       </Link>
                     ) : (
-                      <Button size="sm" className="bg-primary hover:bg-primary/90">
-                        Book Now
+                      <Button size="sm" className="bg-primary hover:bg-primary/90" asChild>
+                        <a href={option.href}>Book Now</a>
                       </Button>
                     )}
                   </div>
@@ -102,11 +102,11 @@ export function Booking() {
             some well-deserved me-time while your children have the time of their lives.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-primary hover:bg-primary/90">
-              Schedule a Consultation
+            <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
+              <a href="/about#contact">Schedule a Consultation</a>
             </Button>
-            <Button size="lg" variant="outline">
-              View Our Gallery
+            <Button size="lg" variant="outline" asChild>
+              <a href="/about#contact">View Our Gallery</a>
             </Button>
           </div>
         </div>
