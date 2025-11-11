@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export function PartyAddOns() {
   return (
@@ -35,7 +36,9 @@ export function PartyAddOns() {
 
               <p className="text-sm text-muted-foreground italic">Customize to suit your theme, budget, and style!</p>
 
-              <Button className="w-full">Add Party Favours</Button>
+              <Button className="w-full" asChild>
+                <Link href="/about#contact">Add Party Favours</Link>
+              </Button>
             </CardContent>
           </Card>
 
@@ -61,7 +64,9 @@ export function PartyAddOns() {
                 <p className="text-sm text-muted-foreground text-center">Get in touch for tailored hire pricing</p>
               </div>
 
-              <Button className="w-full">Enquire About Equipment Hire</Button>
+              <Button className="w-full" asChild>
+                <Link href="/about#contact">Enquire About Equipment Hire</Link>
+              </Button>
             </CardContent>
           </Card>
         </div>

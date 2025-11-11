@@ -40,11 +40,32 @@ export function WhyMessyPlay() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Why Messy Play Matters</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-              Messy play is more than just fun—it's a crucial part of early childhood development with benefits that
-              last a lifetime
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+              Discovering Messy Play: A Wonderful Adventure for Your Baby
+            </h2>
+            <div className="max-w-4xl mx-auto space-y-6 text-left">
+              <div>
+                <h3 className="text-xl font-semibold mb-3 text-foreground">What is messy play?</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Messy play is exactly what it sounds like – fun, exploratory activities that might get a little (or a
+                  lot!) messy. Think finger painting, playing with cooked pasta, squishing playdough, or splashing in
+                  water. It's about giving your baby the freedom to touch, squeeze, pour, and explore different textures
+                  and materials without worrying about staying clean.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold mb-3 text-foreground">Why is messy play so valuable for babies?</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Messy play is actually one of the most beneficial activities for your baby's development. Through
+                  these hands-on experiences, babies develop their fine motor skills as they grasp, pinch, and manipulate
+                  different materials. Their sensory system gets rich input from various textures, temperatures, and
+                  consistencies, which helps build important neural pathways in their developing brain. Beyond the
+                  physical benefits, messy play encourages creativity, problem-solving, and independent exploration. When
+                  your baby discovers that squeezing a sponge makes water come out, or that mixing colors creates something
+                  entirely new, they're learning cause and effect in the most natural way possible.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

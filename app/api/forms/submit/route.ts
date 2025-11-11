@@ -4,7 +4,7 @@ import { FormSubmissionRequest, FormType } from '@/lib/types'
 
 export async function POST(request: NextRequest) {
   try {
-    // Initialize database on first request
+    // Initialize database (will only run once per instance)
     await initializeDatabase()
 
     const body: FormSubmissionRequest = await request.json()

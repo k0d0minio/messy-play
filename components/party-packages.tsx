@@ -139,6 +139,17 @@ export function PartyPackages() {
             All parties can be customised to suit the birthday child's interests & party theme! If you have something
             else in mind, let us know and we can create a custom package.
           </p>
+          <div className="space-y-2 mb-4">
+            <p className="text-sm font-semibold text-primary">Service Options:</p>
+            <div className="grid md:grid-cols-2 gap-3 text-sm text-muted-foreground">
+              <div className="bg-white/50 rounded p-2">
+                <strong>Hosted 1hr Play:</strong> We run the fun for you with guided activities
+              </div>
+              <div className="bg-white/50 rounded p-2">
+                <strong>Set up and Collect:</strong> We deliver, set up, then collect later - you supervise
+              </div>
+            </div>
+          </div>
           <p className="text-sm text-muted-foreground">
             $100 non-refundable deposit required upon booking • 10% Sunday surcharge • Travel fees may apply
           </p>

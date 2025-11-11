@@ -6,42 +6,42 @@ import Link from "next/link"
 
 const activities = [
   {
-    title: "Rainbow Sensory Bins",
-    description: "Colorful rice and pasta exploration for developing fine motor skills and color recognition.",
+    title: "Natural Sensory Bins",
+    description: "Organic materials exploration using natural textures to develop fine motor skills and sensory processing.",
     ageRange: "12-24 months",
     duration: "20-30 mins",
     difficulty: "Easy",
-    rating: 4.9,
+    rating: null,
     image: "/colorful-sensory-bin-with-rainbow-rice-and-pasta--.jpg",
     link: "/activities/12-24-months",
   },
   {
-    title: "Edible Finger Paints",
-    description: "Safe, homemade paints perfect for babies who love to taste everything they touch.",
-    ageRange: "6-18 months",
+    title: "Natural Edible Paints",
+    description: "Safe, organic edible paints made from natural ingredients, perfect for supporting early sensory development.",
+    ageRange: "6-12 months",
     duration: "15-25 mins",
     difficulty: "Easy",
-    rating: 4.8,
+    rating: null,
     image: "/placeholder-sdo0q.png",
     link: "/activities/6-12-months",
   },
   {
-    title: "Nature Mud Kitchen",
-    description: "Outdoor cooking adventures with mud, leaves, and natural materials for imaginative play.",
+    title: "Organic Mud Kitchen",
+    description: "Outdoor cooking adventures with natural mud, organic materials, and leaves to develop imaginative play and motor skills.",
     ageRange: "2-5 years",
     duration: "45-60 mins",
     difficulty: "Medium",
-    rating: 4.9,
+    rating: null,
     image: "/placeholder-c8ml4.png",
     link: "/activities/2-3-years",
   },
   {
-    title: "Foam Bubble Science",
-    description: "Explore cause and effect with safe, colorful foam that teaches basic science concepts.",
+    title: "Natural Material Exploration",
+    description: "Explore cause and effect using organic materials that introduce basic scientific concepts through hands-on discovery.",
     ageRange: "18 months-4 years",
     duration: "30-40 mins",
     difficulty: "Medium",
-    rating: 4.7,
+    rating: null,
     image: "/placeholder-1mf66.png",
     link: "/activities/12-24-months",
   },
@@ -59,7 +59,7 @@ export function FeaturedActivities() {
           </h2>
           <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
             {
-              "Hand-picked activities that combine fun, learning, and safe exploration. Each activity is designed to support your child's development while creating joyful memories."
+              "Activities using natural, organic materials designed to support specific developmental outcomes. Each experience combines sensory exploration with age-appropriate learning goals."
             }
           </p>
         </div>
@@ -79,10 +79,12 @@ export function FeaturedActivities() {
                   <Badge variant="secondary" className="text-xs">
                     {activity.ageRange}
                   </Badge>
-                  <div className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-primary text-primary" />
-                    <span className="text-sm font-medium">{activity.rating}</span>
-                  </div>
+                  {activity.rating && (
+                    <div className="flex items-center gap-1">
+                      <Star className="h-4 w-4 fill-primary text-primary" />
+                      <span className="text-sm font-medium">{activity.rating}</span>
+                    </div>
+                  )}
                 </div>
                 <CardTitle className="text-lg leading-tight">{activity.title}</CardTitle>
                 <CardDescription className="text-sm leading-relaxed">{activity.description}</CardDescription>

@@ -170,10 +170,12 @@ export default function VideoTutorialsPage() {
                         <Button 
                           variant="outline" 
                           className="w-full bg-transparent"
-                          onClick={() => alert("Video coming soon! Contact us for early access.")}
+                          asChild
                         >
-                          <Play className="mr-2 h-4 w-4" />
-                          Watch Video
+                          <Link href="/about#contact">
+                            <Play className="mr-2 h-4 w-4" />
+                            Contact for Access
+                          </Link>
                         </Button>
                       </CardContent>
                     </Card>

@@ -16,7 +16,7 @@ export function Header() {
             <div className="flex-shrink-0">
               <Link href="/">
                 <h1 className="text-2xl font-bold text-primary cursor-pointer hover:text-primary/80 transition-colors">
-                  {"Messy Play Magic ✨"}
+                  {"Happy Mess Makers"}
                 </h1>
               </Link>
             </div>
@@ -38,9 +38,6 @@ export function Header() {
               </a>
               <a href="/#age-groups" className="text-foreground hover:text-primary transition-colors font-medium">
                 Age Groups
-              </a>
-              <a href="/#resources" className="text-foreground hover:text-primary transition-colors font-medium">
-                Resources
               </a>
               <Button variant="default" className="ml-4" asChild>
                 <a href="/#booking">Get Started</a>
@@ -72,9 +69,6 @@ export function Header() {
               </a>
               <a href="/#age-groups" className="block px-3 py-2 text-foreground hover:text-primary transition-colors">
                 Age Groups
-              </a>
-              <a href="/#resources" className="block px-3 py-2 text-foreground hover:text-primary transition-colors">
-                Resources
               </a>
               <div className="px-3 py-2">
                 <Button variant="default" className="w-full" asChild>

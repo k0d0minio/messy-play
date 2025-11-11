@@ -11,16 +11,15 @@ export function Hero() {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
                 <Sparkles className="h-4 w-4" />
-                {"Expert-Approved Activities"}
+                {"Safe • Educational • Incredibly Fun"}
               </div>
               <h1 className="text-4xl lg:text-6xl font-bold text-balance leading-tight">
-                {"Unlock Your Child's "}
-                <span className="text-primary">{"Creative Potential"}</span>
-                {" Through Messy Play"}
+                {"Unlock Your Child's Creative Potential "}
+                <span className="text-primary">{"Through Messy Play"}</span>
               </h1>
               <p className="text-xl text-muted-foreground text-pretty leading-relaxed">
                 {
-                  "Discover safe, educational, and incredibly fun messy play activities designed by experts for children aged 6 months to 5 years. Watch your little ones learn, grow, and explore through hands-on sensory experiences."
+                  "Discover safe, educational, and incredibly fun messy play activities designed by Floriane for children aged 6 months to 5 years. Watch your little ones learn, grow, and explore through hands-on sensory experiences in the Lisboa Region."
                 }
               </p>
             </div>
@@ -33,7 +32,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent" asChild>
-                <a href="#resources">{"Free Resources"}</a>
+                <a href="#booking">{"Book Now"}</a>
               </Button>
             </div>
 
@@ -52,16 +51,16 @@ export function Hero() {
 
             <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"500+"}</div>
+                <div className="text-3xl font-bold text-primary">{"Mobile"}</div>
+                <div className="text-sm text-muted-foreground">{"Service"}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">{"Natural"}</div>
+                <div className="text-sm text-muted-foreground">{"Materials"}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary">{"Fun"}</div>
                 <div className="text-sm text-muted-foreground">{"Activities"}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"50K+"}</div>
-                <div className="text-sm text-muted-foreground">{"Happy Families"}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"100%"}</div>
-                <div className="text-sm text-muted-foreground">{"Safe & Tested"}</div>
               </div>
             </div>
           </div>

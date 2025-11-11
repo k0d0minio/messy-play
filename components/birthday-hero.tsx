@@ -7,15 +7,15 @@ export function BirthdayHero() {
         <h1 className="text-4xl md:text-6xl font-bold text-primary mb-6 text-balance">
           Let's Make a Mess at Your Next Party!
         </h1>
-        <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto text-pretty">
-          Whether it's a birthday party, kinder incursion, or community event - kids love getting messy, and it's the
-          perfect way to celebrate any special day!
-        </p>
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto text-pretty">
+            Whether it's a birthday party, kinder incursion, or community event - kids love getting messy, and it's the
+            perfect way to celebrate any special day!
+          </p>
         <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 max-w-4xl mx-auto mb-8">
           <h2 className="text-2xl font-semibold text-primary mb-4">Perfect for Ages 1-6</h2>
           <p className="text-lg text-muted-foreground mb-6">
-            Our sensory messy play parties are designed for little ones, and yes - we handle all the mess! We bring
-            everything straight to you, at your home or hired venue anywhere across Melbourne.
+            Our sensory messy play parties are designed for little ones, and yes - I handle all the mess! I bring
+            everything straight to you, at your home or hired venue anywhere across the Lisboa Region.
           </p>
           <div className="grid md:grid-cols-2 gap-6 text-left">
             <div>

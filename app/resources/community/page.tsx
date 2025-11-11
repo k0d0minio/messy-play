@@ -180,8 +180,8 @@ export default function CommunityPage() {
 
               <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
                 <CardHeader>
-                  <CardTitle>Join 5,000+ Parents</CardTitle>
-                  <CardDescription>Our community is growing every day with parents just like you</CardDescription>
+                  <CardTitle>Join Our Growing Community</CardTitle>
+                  <CardDescription>Connect with parents and educators who share your passion for messy play</CardDescription>
                 </CardHeader>
               </Card>
             </div>
@@ -313,9 +313,9 @@ export default function CommunityPage() {
               <Button 
                 size="lg" 
                 variant="outline"
-                onClick={() => alert("Community forum coming soon! Join our mailing list to be notified.")}
+                asChild
               >
-                View All Topics
+                <Link href="/about#contact">Contact Us for Forum Access</Link>
               </Button>
             </div>
           </div>

@@ -7,33 +7,33 @@ const ageGroups = [
   {
     title: "6-12 Months",
     subtitle: "Sensory Explorers",
-    description: "Safe, taste-friendly activities that stimulate the senses and support early development.",
+    description: "Perfect for your baby's first messy play experiences! Safe, taste-friendly activities using natural, organic materials that stimulate the senses and support early sensory development. Through these hands-on experiences, babies develop their fine motor skills as they grasp, pinch, and manipulate different materials, building important neural pathways in their developing brain.",
     icon: Baby,
-    activities: ["Edible finger paints", "Textured fabric books", "Water play mats", "Soft sensory balls"],
+    activities: ["Edible natural finger paints", "Organic textured materials", "Natural water play", "Soft natural sensory objects"],
     color: "bg-blue-50 text-blue-600 border-blue-200",
   },
   {
     title: "12-24 Months",
     subtitle: "Curious Investigators",
-    description: "Hands-on activities that encourage exploration, cause-and-effect learning, and motor skills.",
+    description: "Ideal for curious babies ready to explore! Hands-on activities with natural materials that encourage exploration and develop cause-and-effect understanding. Your baby will discover that squeezing a sponge makes water come out, or that mixing colors creates something entirely new—learning cause and effect in the most natural way possible while strengthening fine motor skills.",
     icon: Smile,
-    activities: ["Sensory bins", "Stacking and pouring", "Simple art projects", "Musical instruments"],
+    activities: ["Natural sensory bins", "Organic stacking materials", "Natural material art", "Nature-based exploration"],
     color: "bg-green-50 text-green-600 border-green-200",
   },
   {
     title: "2-3 Years",
     subtitle: "Creative Builders",
-    description: "Imaginative play activities that develop creativity, language skills, and social interaction.",
+    description: "Imaginative play with organic materials that develop creativity, language skills, social interaction, and problem-solving abilities.",
     icon: Zap,
-    activities: ["Playdough creations", "Pretend cooking", "Building blocks", "Story-based play"],
+    activities: ["Natural playdough", "Organic mud kitchen", "Natural building materials", "Story-based sensory play"],
     color: "bg-orange-50 text-orange-600 border-orange-200",
   },
   {
     title: "3-5 Years",
     subtitle: "Little Scientists",
-    description: "Complex activities that introduce basic concepts in science, math, and problem-solving.",
+    description: "Complex activities using natural materials that introduce scientific concepts, mathematical thinking, and collaborative problem-solving.",
     icon: Rocket,
-    activities: ["Science experiments", "Garden projects", "Craft challenges", "Group activities"],
+    activities: ["Nature science experiments", "Organic garden projects", "Natural material challenges", "Collaborative group play"],
     color: "bg-purple-50 text-purple-600 border-purple-200",
   },
 ]
@@ -49,7 +49,7 @@ export function AgeGroups() {
           </h2>
           <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
             {
-              "Our expert-curated activities are specifically designed for different developmental stages, ensuring your child gets the most out of every messy play experience."
+              "Age-specific activities designed to support developmental outcomes, using natural and organic materials that are safe, engaging, and tailored to your child's unique stage of growth."
             }
           </p>
         </div>
@@ -90,7 +90,7 @@ export function AgeGroups() {
                   </div>
                   <Link href={`/activities/${slug}`}>
                     <Button variant="outline" className="w-full bg-transparent">
-                      {"Explore {group.title} Activities".replace("{group.title}", group.title)}
+                      {`Explore ${group.title} Activities`}
                     </Button>
                   </Link>
                 </CardContent>

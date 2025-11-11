@@ -71,7 +71,7 @@ export function ContactDetails() {
   }
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
+    <section id="contact" className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Get in Touch</h2>
@@ -166,18 +166,16 @@ export function ContactDetails() {
               <h3 className="font-semibold text-lg mb-4">Follow Us</h3>
               <div className="flex gap-4">
                 <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:hello@letsmakeamess.com?subject=Facebook%20Page"
                   className="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-colors"
+                  title="Contact us for our Facebook page"
                 >
                   <Facebook className="h-6 w-6 text-primary" />
                 </a>
                 <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:hello@letsmakeamess.com?subject=Instagram%20Account"
                   className="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-colors"
+                  title="Contact us for our Instagram account"
                 >
                   <Instagram className="h-6 w-6 text-primary" />
                 </a>
@@ -186,6 +184,7 @@ export function ContactDetails() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-primary/10 hover:bg-primary/20 p-3 rounded-full transition-colors"
+                  title="Message us on WhatsApp"
                 >
                   <MessageCircle className="h-6 w-6 text-primary" />
                 </a>

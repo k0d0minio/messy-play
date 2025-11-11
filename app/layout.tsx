@@ -8,9 +8,9 @@ import { Toaster } from "sonner"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Messy Play Magic - Expert Activities for Little Explorers",
+  title: "Happy Mess Makers - Messy Play Experiences in Lisboa Region",
   description:
-    "Discover safe, creative, and educational messy play activities for children aged 6 months to 5 years. Expert guidance for parents, educators, and caregivers.",
+    "Messy play experiences across the Lisboa Region. Mobile services, pop-up events, and drop-off packages with developmentally-focused activities using natural, organic materials for children aged 6 months to 5 years.",
   generator: "v0.app",
 }
 

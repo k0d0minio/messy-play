@@ -5,48 +5,47 @@ import Link from "next/link"
 
 const resources = [
   {
-    title: "Free Activity Guides",
-    description: "Downloadable PDFs with step-by-step instructions, safety tips, and learning objectives.",
+    title: "Drop-Off Packages",
+    description: "Complete messy play packages with all natural materials and detailed instructions for independent use at home.",
     icon: BookOpen,
-    cta: "Download Guides",
+    cta: "View Packages",
     color: "bg-blue-50 text-blue-600",
   },
   {
-    title: "Safety Checklists",
-    description: "Comprehensive safety guidelines and age-appropriate material lists for worry-free play.",
+    title: "Activity Guides",
+    description: "Information about age-appropriate activities and developmental benefits of messy play experiences.",
     icon: Download,
-    cta: "Get Checklists",
+    cta: "Learn More",
     color: "bg-green-50 text-green-600",
   },
   {
-    title: "Video Tutorials",
-    description: "Watch expert demonstrations and get tips from experienced early childhood educators.",
+    title: "Booking Information",
+    description: "Details about mobile sessions, pop-up events, and how to book your messy play experience.",
     icon: Video,
-    cta: "Watch Videos",
+    cta: "Book Now",
     color: "bg-purple-50 text-purple-600",
   },
   {
-    title: "Parent Community",
-    description: "Connect with other parents, share experiences, and get support from our expert team.",
+    title: "Contact & Consultation",
+    description: "Get in touch to discuss your child's needs and find the perfect messy play experience for your family.",
     icon: Users,
-    cta: "Join Community",
+    cta: "Contact Me",
     color: "bg-orange-50 text-orange-600",
   },
 ]
 
 export function Resources() {
   return (
-    <section id="resources" className="py-20">
+    <section id="resources">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-5xl font-bold text-balance">
-            {"Free "}
+            {"Services & "}
             <span className="text-primary">{"Resources"}</span>
-            {" for Parents"}
           </h2>
           <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
             {
-              "Everything you need to get started with confident, safe, and educational messy play at home or in your classroom."
+              "Choose from mobile sessions, pop-up events, or drop-off packages. All activities use natural, organic materials designed to support your child's development."
             }
           </p>
         </div>
@@ -55,10 +54,10 @@ export function Resources() {
           {resources.map((resource, index) => {
             const IconComponent = resource.icon
             const linkMap: Record<string, string> = {
-              "Download Guides": "/resources/activity-guides",
-              "Get Checklists": "/resources/safety-checklists",
-              "Watch Videos": "/resources/video-tutorials",
-              "Join Community": "/resources/community",
+              "View Packages": "/#booking",
+              "Learn More": "/#age-groups",
+              "Book Now": "/#booking",
+              "Contact Me": "/about#contact",
             }
             const resourceLink = linkMap[resource.cta] || "#"
 
@@ -90,14 +89,14 @@ export function Resources() {
 
         <div className="mt-16 bg-primary/5 rounded-3xl p-8 lg:p-12 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
-            <h3 className="text-2xl lg:text-3xl font-bold">{"Ready to Start Your Messy Play Journey?"}</h3>
+            <h3 className="text-2xl lg:text-3xl font-bold">{"Ready to Book Your Messy Play Experience?"}</h3>
             <p className="text-lg text-muted-foreground">
               {
-                "Get instant access to our complete starter kit with 20 beginner-friendly activities, safety guides, and cleanup tips."
+                "Contact me to discuss your child's needs and find the perfect messy play experience - whether it's a mobile session, pop-up event, or drop-off package."
               }
             </p>
             <Button size="lg" className="px-8" asChild>
-              <Link href="/resources/activity-guides">Get Your Free Starter Kit</Link>
+              <Link href="/#booking">Book Now</Link>
             </Button>
           </div>
         </div>

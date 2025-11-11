@@ -15,8 +15,8 @@ export function OurMission() {
               </div>
               <h3 className="font-bold text-xl mb-3 text-foreground">Our Mission</h3>
               <p className="text-muted-foreground leading-relaxed">
-                To provide safe, engaging, and developmentally appropriate messy play experiences that foster
-                creativity, learning, and joy while supporting busy families
+                To provide developmentally-focused messy play experiences using natural, organic materials that support
+                children's growth milestones while creating joyful, memorable sensory experiences for families in the Lisboa Region
               </p>
             </Card>
 
@@ -26,8 +26,8 @@ export function OurMission() {
               </div>
               <h3 className="font-bold text-xl mb-3 text-foreground">Safety First</h3>
               <p className="text-muted-foreground leading-relaxed">
-                All materials are non-toxic, age-appropriate, and carefully selected. Our team is trained in child
-                safety and first aid
+                All materials are natural, organic, non-toxic, and age-appropriate. Every activity is carefully designed
+                for your child's developmental stage with safety as the top priority
               </p>
             </Card>
 
@@ -43,16 +43,28 @@ export function OurMission() {
             </Card>
           </div>
 
+          <Card className="p-8 bg-primary/5 border-2 border-primary/20 mb-8">
+            <h3 className="font-bold text-2xl mb-4 text-center text-foreground">What to Expect</h3>
+            <p className="text-lg text-muted-foreground text-center mb-6 leading-relaxed">
+              Small group sessions in a relaxed environment where mess is celebrated, development is supported, and
+              parents connect with others navigating this beautiful, chaotic stage of life.
+            </p>
+          </Card>
+
           <Card className="p-8 bg-primary/5 border-2 border-primary/20">
             <h3 className="font-bold text-2xl mb-4 text-center text-foreground">Our Promise to You</h3>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start">
                 <span className="text-primary mr-2 mt-1">✓</span>
-                <span>Professional, caring staff who genuinely love working with children</span>
+                <span>Age-specific activities designed to support developmental outcomes</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2 mt-1">✓</span>
-                <span>Age-appropriate activities tailored to developmental stages</span>
+                <span>Natural, organic materials in every activity</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-primary mr-2 mt-1">✓</span>
+                <span>Mobile service, pop-up events, and drop-off packages available</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2 mt-1">✓</span>
@@ -60,11 +72,7 @@ export function OurMission() {
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2 mt-1">✓</span>
-                <span>Flexible scheduling to fit your busy lifestyle</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-primary mr-2 mt-1">✓</span>
-                <span>Memorable experiences that children and parents both love</span>
+                <span>Engaging, hands-on activities that spark creativity and joy</span>
               </li>
             </ul>
           </Card>

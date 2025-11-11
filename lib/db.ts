@@ -7,22 +7,44 @@ export interface FormSubmission {
   created_at: string
 }
 
+// Module-level initialization flag to ensure database is only initialized once per instance
+let dbInitialized = false
+let dbInitializationPromise: Promise<void> | null = null
+
 // Initialize the database table if it doesn't exist
 export async function initializeDatabase() {
-  try {
-    await sql`
-      CREATE TABLE IF NOT EXISTS form_submissions (
-        id SERIAL PRIMARY KEY,
-        form_type VARCHAR(50) NOT NULL,
-        data JSONB NOT NULL,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      )
-    `
-    console.log('Database table initialized successfully')
-  } catch (error) {
-    console.error('Error initializing database:', error)
-    throw error
+  // If already initialized, return immediately
+  if (dbInitialized) {
+    return
   }
+
+  // If initialization is in progress, wait for it
+  if (dbInitializationPromise) {
+    return dbInitializationPromise
+  }
+
+  // Start initialization
+  dbInitializationPromise = (async () => {
+    try {
+      await sql`
+        CREATE TABLE IF NOT EXISTS form_submissions (
+          id SERIAL PRIMARY KEY,
+          form_type VARCHAR(50) NOT NULL,
+          data JSONB NOT NULL,
+          created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+        )
+      `
+      console.log('Database table initialized successfully')
+      dbInitialized = true
+    } catch (error) {
+      console.error('Error initializing database:', error)
+      // Reset promise on error so it can be retried
+      dbInitializationPromise = null
+      throw error
+    }
+  })()
+
+  return dbInitializationPromise
 }
 
 // Insert a new form submission

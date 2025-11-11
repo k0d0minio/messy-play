@@ -1,44 +1,23 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
 
-const testimonials = [
-  {
-    name: "Sarah Johnson",
-    role: "Mom of 2",
-    content:
-      "These activities have been a game-changer for our family! My 18-month-old daughter absolutely loves the sensory bins, and I love that they're educational too.",
-    rating: 5,
-    image: "/happy-mother-smiling--professional-headshot.jpg",
-  },
-  {
-    name: "Emily Chen",
-    role: "Daycare Director",
-    content:
-      "As an early childhood educator, I appreciate how well-researched and developmentally appropriate these activities are. The kids are always engaged!",
-    rating: 5,
-    image: "/placeholder-xfmw9.png",
-  },
-  {
-    name: "Michael Rodriguez",
-    role: "Dad of 3",
-    content:
-      "Finally found activities that keep all three of my kids (ages 1, 3, and 5) entertained at the same time. The cleanup tips are a lifesaver too!",
-    rating: 5,
-    image: "/placeholder-vr59q.png",
-  },
-  {
-    name: "Lisa Thompson",
-    role: "Grandmother",
-    content:
-      "I was nervous about messy play at first, but these activities are so well-planned and safe. My grandkids ask for them every visit!",
-    rating: 5,
-    image: "/kind-grandmother-smiling--warm-family-photo.jpg",
-  },
-]
+// Testimonials will be added here as they become available
+const testimonials: Array<{
+  name: string
+  role: string
+  content: string
+  rating: number
+  image: string
+}> = []
 
 export function Testimonials() {
+  // Only render testimonials section if there are testimonials to display
+  if (testimonials.length === 0) {
+    return null
+  }
+
   return (
-    <section className="py-20 bg-muted/30">
+    <section className="bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-5xl font-bold text-balance">
@@ -46,7 +25,7 @@ export function Testimonials() {
             <span className="text-primary">{"Families Say"}</span>
           </h2>
           <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
-            {"Join thousands of happy families who have discovered the joy of expert-guided messy play activities."}
+            {"Hear from families who have experienced our messy play activities in the Lisboa Region."}
           </p>
         </div>
 

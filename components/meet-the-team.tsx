@@ -3,16 +3,16 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 export function MeetTheTeam() {
   const founder = {
-    name: "Sarah Johnson",
-    role: "Founder & Lead Educator",
-    initials: "SJ",
-    bio: "Early childhood educator with 10+ years experience in sensory play and child development. Sarah founded Let's Make a Mess with a vision to provide children with enriching, hands-on learning experiences that spark creativity and support developmental milestones. Her passion for messy play stems from witnessing firsthand how these activities transform children's confidence, motor skills, and love for learning.",
+    name: "Floriane",
+    role: "Messy Play Facilitator & Founder",
+    initials: "FP",
+    bio: "I'm Floriane, and I started Happy Mess Makers because I believe every baby deserves the chance to explore, discover, and yes – make a wonderful mess! After building a successful career in Event Management throughout Europe, I discovered my passion for working with children and supporting their development through play. I hold BAFA certification (French certification to work with children) and a Masters in permanent education, which informs my approach to creating developmentally-appropriate messy play experiences. My background in events ensures every session is thoughtfully organized, while my educational training ensures each activity supports children's natural development through natural, organic materials.",
     color: "bg-emerald-500",
     qualifications: [
-      "Bachelor's in Early Childhood Education",
-      "Certified Sensory Play Specialist",
-      "10+ Years Teaching Experience",
-      "Mother of Two",
+      "BAFA Certification (French certification to work with children)",
+      "Masters in Permanent Education",
+      "Event Management Experience (Europe)",
+      "Specialized in Age-Appropriate Activities",
     ],
   }
 
