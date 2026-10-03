@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
+import { CONTACT_PATH } from "@/lib/contact"
 
 export function PartyPackages() {
   const packages = [
     {
       name: "THE MUD",
-      price: "$200",
+      price: "€200",
       description: "Mud Kitchen Potion Station",
       maxChildren: "8 children",
       ageRange: "2-6 years",
@@ -20,7 +22,7 @@ export function PartyPackages() {
     },
     {
       name: "THE SLIME",
-      price: "$300",
+      price: "€300",
       description: "Slime Station Workshop",
       maxChildren: "15 children",
       ageRange: "3-12 years",
@@ -35,7 +37,7 @@ export function PartyPackages() {
     },
     {
       name: "THE LITTLE MESS",
-      price: "$350",
+      price: "€350",
       description: "4 Messy/Sensory Stations",
       maxChildren: "15 children",
       ageRange: "1-6 years",
@@ -49,7 +51,7 @@ export function PartyPackages() {
     },
     {
       name: "THE BIG MESS",
-      price: "$450",
+      price: "€450",
       description: "6 Messy/Sensory Stations",
       maxChildren: "20 children",
       ageRange: "1-6 years",
@@ -96,7 +98,7 @@ export function PartyPackages() {
                 <p className="text-lg font-medium text-muted-foreground">{pkg.description}</p>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-2 sm:gap-4">
                   <Badge variant="outline">Max {pkg.maxChildren}</Badge>
                   <Badge variant="outline">Ages {pkg.ageRange}</Badge>
                 </div>
@@ -126,7 +128,7 @@ export function PartyPackages() {
                 )}
 
                 <Button className="w-full mt-4" asChild>
-                  <a href="#booking">Book {pkg.name}</a>
+                  <Link href={CONTACT_PATH}>Book {pkg.name}</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -151,7 +153,7 @@ export function PartyPackages() {
             </div>
           </div>
           <p className="text-sm text-muted-foreground">
-            $100 non-refundable deposit required upon booking • 10% Sunday surcharge • Travel fees may apply
+            €100 non-refundable deposit required upon booking • 10% Sunday surcharge • Travel fees may apply
           </p>
         </div>
       </div>

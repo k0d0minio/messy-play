@@ -6,6 +6,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Download, ArrowLeft, CheckCircle2, Printer } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { CONTACT_PATH } from "@/lib/contact"
 
 const checklistsData = {
   "baby-messy-play-safety-6-12-months": {
@@ -154,7 +157,7 @@ export default function ChecklistDetailPage({ params }: { params: { slug: string
   }
 
   const downloadChecklist = () => {
-    const content = `${checklist.title}\n${checklist.description}\n\n${checklist.items.map((item, i) => `${i + 1}. ${item}`).join("\n")}\n\n© Messy Play Activities - Safety First!`
+    const content = `${checklist.title}\n${checklist.description}\n\n${checklist.items.map((item, i) => `${i + 1}. ${item}`).join("\n")}\n\n© Happy Mess Makers - Safety First!`
     const blob = new Blob([content], { type: "text/plain" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
@@ -171,25 +174,26 @@ export default function ChecklistDetailPage({ params }: { params: { slug: string
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
+      <Header />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/resources/safety-checklists">
-          <Button variant="ghost" className="mb-8">
+        <Button variant="ghost" className="mb-8" asChild>
+          <Link href="/resources/safety-checklists">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to All Checklists
-          </Button>
-        </Link>
+          </Link>
+        </Button>
 
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-4 mb-12">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-50 text-green-600 mb-4">
               <CheckCircle2 className="h-10 w-10" />
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-balance">{checklist.title}</h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">{checklist.title}</h1>
             <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">{checklist.description}</p>
           </div>
 
-          <div className="flex gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button onClick={downloadChecklist} size="lg">
               <Download className="mr-2 h-5 w-5" />
               Download Checklist
@@ -223,12 +227,13 @@ export default function ChecklistDetailPage({ params }: { params: { slug: string
 
           <div className="mt-8 text-center">
             <p className="text-muted-foreground mb-4">Need help implementing these safety measures?</p>
-            <Link href="/birthday-parties">
-              <Button size="lg">Book a Professional Session</Button>
-            </Link>
+            <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Link href={CONTACT_PATH}>Get in Touch</Link>
+            </Button>
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   )
 }

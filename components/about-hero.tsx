@@ -7,7 +7,7 @@ export function AboutHero() {
             About Happy Mess Makers
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground text-pretty">
-            Safe, engaging messy play experiences designed specifically for babies and their parents. Each session is
+            Safe, engaging messy play experiences for children aged 6 months to 5 years and their parents. Each session is
             thoughtfully planned with age-appropriate activities that maximize developmental benefits while minimizing
             stress for parents in the Lisboa Region.
           </p>

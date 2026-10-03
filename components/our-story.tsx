@@ -10,8 +10,8 @@ export function OurStory() {
 
           <div className="prose prose-lg max-w-none mb-12">
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              At Happy Mess Makers, we create safe, engaging messy play experiences designed specifically for babies and
-              their parents. Each session is thoughtfully planned with age-appropriate activities that maximize
+              At Happy Mess Makers, we create safe, engaging messy play experiences for children aged 6 months to 5 years
+              and their parents. Each session is thoughtfully planned with age-appropriate activities that maximize
               developmental benefits while minimizing stress for parents.
             </p>
 
