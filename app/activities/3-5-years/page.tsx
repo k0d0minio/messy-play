@@ -2,6 +2,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Rocket, ArrowLeft, CheckCircle2, Sparkles } from "lucide-react"
 import Link from "next/link"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { ContactCta } from "@/components/contact-cta"
 
 export default function ThreeToFiveYearsPage() {
   const activities = [
@@ -70,7 +73,9 @@ export default function ThreeToFiveYearsPage() {
   ]
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
+      <Header />
+
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-purple-50 to-background py-16 lg:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -81,12 +86,12 @@ export default function ThreeToFiveYearsPage() {
             </Button>
           </Link>
 
-          <div className="flex items-center gap-4 mb-6">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-purple-100 text-purple-600">
-              <Rocket className="h-10 w-10" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-purple-100 text-purple-600">
+              <Rocket className="h-8 w-8 sm:h-10 sm:w-10" />
             </div>
             <div>
-              <h1 className="text-4xl lg:text-6xl font-bold text-balance">3-5 Years Activities</h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-balance">3-5 Years Activities</h1>
               <p className="text-xl text-primary font-medium mt-2">Little Scientists</p>
             </div>
           </div>
@@ -102,8 +107,8 @@ export default function ThreeToFiveYearsPage() {
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-              <Sparkles className="h-8 w-8 text-primary" />
+            <h2 className="text-2xl sm:text-3xl font-bold mb-8 flex items-start sm:items-center gap-3">
+              <Sparkles className="h-8 w-8 text-primary flex-shrink-0" />
               Developmental Milestones (3-5 Years)
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
@@ -183,28 +188,12 @@ export default function ThreeToFiveYearsPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-3xl font-bold">Ready to Get Messy?</h2>
-            <p className="text-lg text-muted-foreground">
-              Book a session and let your little scientist explore, experiment, and learn!
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/birthday-parties">
-                <Button size="lg" className="w-full sm:w-auto">
-                  Book a Party
-                </Button>
-              </Link>
-              <Link href="/#booking">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
-                  View All Services
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactCta
+        description="Get in touch with Floriane to book a session and let your little scientist explore, experiment, and learn!"
+        secondary={{ label: "Birthday Party Packages", href: "/birthday-parties" }}
+      />
+
+      <Footer />
     </div>
   )
 }

@@ -1,10 +1,11 @@
-"use client"
-
+import Link from "next/link"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Video, ArrowLeft, Play, Clock } from "lucide-react"
-import Link from "next/link"
+import { CONTACT_PATH } from "@/lib/contact"
 
 const videoCategories = [
   {
@@ -103,53 +104,48 @@ const videoCategories = [
 
 export default function VideoTutorialsPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
+      <Header />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link href="/#resources">
-          <Button variant="ghost" className="mb-8">
+        <Button variant="ghost" className="mb-8" asChild>
+          <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Resources
-          </Button>
-        </Link>
+            Back to Home
+          </Link>
+        </Button>
 
         <div className="max-w-6xl mx-auto">
           <div className="text-center space-y-4 mb-12">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-purple-50 text-purple-600 mb-4">
               <Video className="h-10 w-10" />
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-balance">Video Tutorials</h1>
-            <p className="text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
-              Watch expert demonstrations and get tips from experienced early childhood educators. Learn at your own
-              pace with our comprehensive video library.
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">Video Tutorials</h1>
+            <p className="text-lg sm:text-xl text-muted-foreground text-pretty max-w-3xl mx-auto">
+              Video demonstrations and practical tips for messy play at home, to watch at your own pace.
             </p>
           </div>
 
           <Card className="bg-primary/5 border-primary/20 mb-12">
             <CardHeader>
-              <CardTitle className="text-2xl">Full Video Library Access</CardTitle>
+              <CardTitle className="text-2xl">Video Library Access</CardTitle>
               <CardDescription className="text-base">
-                Subscribe to get unlimited access to all our video tutorials, new content added weekly
+                Get in touch to ask about access to the video tutorials.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="flex-1" asChild>
-                  <a href="/about#contact">Start Free Trial</a>
-                </Button>
-                <Button size="lg" variant="outline" className="flex-1 bg-transparent" asChild>
-                  <a href="/about#contact">View Pricing</a>
-                </Button>
-              </div>
+              <Button size="lg" className="w-full sm:w-auto" asChild>
+                <Link href={CONTACT_PATH}>Get in Touch</Link>
+              </Button>
             </CardContent>
           </Card>
 
           <div className="space-y-12">
-            {videoCategories.map((category, categoryIndex) => (
-              <div key={categoryIndex}>
-                <h2 className="text-3xl font-bold mb-6">{category.category}</h2>
+            {videoCategories.map((category) => (
+              <div key={category.category}>
+                <h2 className="text-2xl sm:text-3xl font-bold mb-6">{category.category}</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  {category.videos.map((video, videoIndex) => (
-                    <Card key={videoIndex} className="hover:shadow-lg transition-shadow group cursor-pointer">
+                  {category.videos.map((video) => (
+                    <Card key={video.title} className="hover:shadow-lg transition-shadow group">
                       <CardHeader>
                         <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg mb-4 flex items-center justify-center group-hover:from-primary/30 group-hover:to-primary/10 transition-colors">
                           <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -167,12 +163,8 @@ export default function VideoTutorialsPage() {
                         <CardDescription className="text-base leading-relaxed">{video.description}</CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <Button 
-                          variant="outline" 
-                          className="w-full bg-transparent"
-                          asChild
-                        >
-                          <Link href="/about#contact">
+                        <Button variant="outline" className="w-full bg-transparent" asChild>
+                          <Link href={CONTACT_PATH}>
                             <Play className="mr-2 h-4 w-4" />
                             Contact for Access
                           </Link>
@@ -186,6 +178,7 @@ export default function VideoTutorialsPage() {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Sparkles } from "lucide-react"
 import Link from "next/link"
+import { CONTACT_PATH } from "@/lib/contact"
 
 export function Hero() {
   return (
@@ -32,34 +33,33 @@ export function Hero() {
                 </a>
               </Button>
               <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent" asChild>
-                <a href="#booking">{"Book Now"}</a>
+                <Link href={CONTACT_PATH}>{"Book Now"}</Link>
               </Button>
             </div>
 
             <div className="bg-primary/5 rounded-xl p-4 border border-primary/20">
               <p className="text-sm text-muted-foreground mb-2">Planning a birthday party?</p>
-              <Link href="/birthday-parties">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="text-primary border-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
-                >
-                  View Birthday Party Packages
-                </Button>
-              </Link>
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-primary border-primary hover:bg-primary hover:text-primary-foreground bg-transparent"
+                asChild
+              >
+                <Link href="/birthday-parties">View Birthday Party Packages</Link>
+              </Button>
             </div>
 
-            <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-border">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"Mobile"}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-primary">{"Mobile"}</div>
                 <div className="text-sm text-muted-foreground">{"Service"}</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"Natural"}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-primary">{"Natural"}</div>
                 <div className="text-sm text-muted-foreground">{"Materials"}</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">{"Fun"}</div>
+                <div className="text-2xl sm:text-3xl font-bold text-primary">{"Fun"}</div>
                 <div className="text-sm text-muted-foreground">{"Activities"}</div>
               </div>
             </div>

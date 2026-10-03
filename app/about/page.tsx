@@ -5,7 +5,7 @@ import { OurStory } from "@/components/our-story"
 import { OurMission } from "@/components/our-mission"
 import { MeetTheTeam } from "@/components/meet-the-team"
 import { WhyMessyPlay } from "@/components/why-messy-play"
-import { ContactDetails } from "@/components/contact-details"
+import { ContactCta } from "@/components/contact-cta"
 
 export default function AboutPage() {
   return (
@@ -17,7 +17,11 @@ export default function AboutPage() {
         <WhyMessyPlay />
         <OurMission />
         <MeetTheTeam />
-        <ContactDetails />
+        <ContactCta
+          id="contact"
+          title="Get in Touch"
+          description="Have questions about messy play, or ready to book? Get in touch with Floriane to plan a birthday party, mobile session, pop-up event or drop-off package anywhere in the Lisboa Region."
+        />
       </main>
       <Footer />
     </div>

@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
+import { CONTACT_PATH } from "@/lib/contact"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const closeMenu = () => setIsMenuOpen(false)
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
@@ -40,13 +42,20 @@ export function Header() {
                 Age Groups
               </a>
               <Button variant="default" className="ml-4" asChild>
-                <a href="/#booking">Get Started</a>
+                <Link href={CONTACT_PATH}>Contact</Link>
               </Button>
             </div>
           </nav>
 
           <div className="md:hidden">
-            <Button variant="ghost" size="sm" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-11 w-11"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
@@ -54,25 +63,41 @@ export function Header() {
 
         {isMenuOpen && (
           <div className="md:hidden">
+            {/* Larger rows than the desktop nav: 44px minimum tap height on a phone. */}
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-card rounded-lg mt-2">
-              <Link href="/about" className="block px-3 py-2 text-foreground hover:text-primary transition-colors">
+              <Link
+                href="/about"
+                onClick={closeMenu}
+                className="block px-3 py-3 text-foreground hover:text-primary transition-colors"
+              >
                 About
               </Link>
               <Link
                 href="/birthday-parties"
-                className="block px-3 py-2 text-foreground hover:text-primary transition-colors"
+                onClick={closeMenu}
+                className="block px-3 py-3 text-foreground hover:text-primary transition-colors"
               >
                 Birthday Parties
               </Link>
-              <a href="/#activities" className="block px-3 py-2 text-foreground hover:text-primary transition-colors">
+              <a
+                href="/#activities"
+                onClick={closeMenu}
+                className="block px-3 py-3 text-foreground hover:text-primary transition-colors"
+              >
                 Activities
               </a>
-              <a href="/#age-groups" className="block px-3 py-2 text-foreground hover:text-primary transition-colors">
+              <a
+                href="/#age-groups"
+                onClick={closeMenu}
+                className="block px-3 py-3 text-foreground hover:text-primary transition-colors"
+              >
                 Age Groups
               </a>
               <div className="px-3 py-2">
-                <Button variant="default" className="w-full" asChild>
-                  <a href="/#booking">Get Started</a>
+                <Button variant="default" className="w-full h-11" asChild>
+                  <Link href={CONTACT_PATH} onClick={closeMenu}>
+                    Contact
+                  </Link>
                 </Button>
               </div>
             </div>

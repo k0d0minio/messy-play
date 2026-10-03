@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { CONTACT_PATH } from "@/lib/contact"
 
 export function BirthdayHero() {
   return (
@@ -8,10 +10,10 @@ export function BirthdayHero() {
           Let's Make a Mess at Your Next Party!
         </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto text-pretty">
-            Whether it's a birthday party, kinder incursion, or community event - kids love getting messy, and it's the
+            Whether it's a birthday party, nursery visit, or community event - kids love getting messy, and it's the
             perfect way to celebrate any special day!
           </p>
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 max-w-4xl mx-auto mb-8">
+        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto mb-8">
           <h2 className="text-2xl font-semibold text-primary mb-4">Perfect for Ages 1-6</h2>
           <p className="text-lg text-muted-foreground mb-6">
             Our sensory messy play parties are designed for little ones, and yes - I handle all the mess! I bring
@@ -36,8 +38,8 @@ export function BirthdayHero() {
             </div>
           </div>
         </div>
-        <Button size="lg" className="text-lg px-8 py-4">
-          Book Your Party Today
+        <Button size="lg" className="text-lg px-8 py-6 w-full sm:w-auto" asChild>
+          <Link href={CONTACT_PATH}>Book Your Party Today</Link>
         </Button>
       </div>
     </section>
