@@ -1,66 +1,39 @@
 #!/usr/bin/env bash
-# session-start.sh — canonical estate hook (icm-board _system/template/claude/hooks/).
-# Opens every session in this repo knowing its own board: open stubs per epic (with the
-# next in sequence), the triage backlog, and any legacy flat tickets still unmigrated.
-# Quiet on failure — a hook must never break session start (exit 0, always).
-#
-# What it does, in order:
-#   0. In a Claude Code cloud container only (CLAUDE_CODE_REMOTE=true) with no rsync on PATH
-#      and apt-get present: install rsync, which .icm/scripts/env-check.sh requires — the cloud
-#      image ships without it, so every /setup there would end `[FAIL] Missing required binary:
-#      rsync`. One retry after `apt-get update`; all output discarded; on failure one line says
-#      env-check.sh will FAIL on rsync. A local machine is never touched. The only step that
-#      writes anything.
-#   1. The cloud env hydrate step (vercel-env-hydrate.sh), where the repo carries it.
-#   2. The capability-skills registry, where the repo has .icm/skills/.
-#   3. The board: open stubs per epic, triage, legacy flat tickets.
-set -uo pipefail
-
-# 0. rsync in a cloud container. `timeout` bounds a held dpkg lock; nothing here can fail the session.
-if [[ "${CLAUDE_CODE_REMOTE:-}" == "true" ]] && ! command -v rsync >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
-  apt_rsync() { DEBIAN_FRONTEND=noninteractive timeout 180 apt-get install -y -qq rsync >/dev/null 2>&1; }
-  if ! apt_rsync && ! { DEBIAN_FRONTEND=noninteractive timeout 180 apt-get update -qq >/dev/null 2>&1; apt_rsync; }; then
-    echo "session-start: could not install rsync in this cloud container — .icm/scripts/env-check.sh will FAIL on rsync (and setup.sh report GAPS) until it is on PATH."
-  fi
+# session-start.sh — SessionStart hook, build only. It prints the board of .icm/intake/: each
+# open epic with its count and its next stub (the lowest sequence with no blocked: line), the
+# triage count by lane, the open setup acts of setup/ by slug, the ## Order list of README.md as
+# it is, the started tickets, the total.
+# A started ticket has a branch <slug> or triage/<slug> in refs/heads or refs/remotes/origin,
+# and its stub is open in this tree, or in _done/ with its branch checked out. It reads files
+# and git for-each-ref only, never the network. Silent with no open stub and no open setup act.
+# Always exits 0.
+set -u
+root="${CLAUDE_PROJECT_DIR:-.}"
+intake="$root/.icm/intake"
+[ -d "$intake" ] || exit 0
+refs="" here="" started="" total=0 epics="" t=0 lanes="" acts=""
+if [ -e "$root/.git" ] && command -v git >/dev/null 2>&1; then
+  refs="$(git -C "$root" for-each-ref --format='%(refname)' refs/heads refs/remotes/origin 2>/dev/null \
+    | sed -e 's#^refs/heads/##' -e 's#^refs/remotes/origin/##')"
+  here="$(git -C "$root" for-each-ref --format='%(HEAD)%(refname:short)' refs/heads 2>/dev/null | sed -n 's/^\*//p')"
 fi
-
-# The cloud env step, in repos that carry it. It lives in its own file — reporting a
-# board and hydrating an environment are different jobs, and only one of them touches the
-# network — but it is invoked from here rather than registered in settings.json, so that
-# one SessionStart entry carries both and a repo's hand-owned settings.json gains nothing
-# new to diverge over. (That entry is now `icm-check --fix`'s to add where it is absent,
-# decision D18 — the divergence this originally routed around is no longer the argument;
-# one registration for two hooks still is.) Inert unless the session was handed a
-# VERCEL_TOKEN, which is no local session — see that file's header.
-hydrate="${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/vercel-env-hydrate.sh"
-if [[ -x "$hydrate" ]]; then "$hydrate" || true; fi
-
-# The capability-skills registry (Level 1 only — one line per skill, its triggers on it), so a
-# stage sees what it may load without loading any of it. Quiet when the repo has none.
-skills="${CLAUDE_PROJECT_DIR:-.}/.icm/scripts/list-skills.sh"
-if [[ -x "$skills" ]] && [[ -d "${CLAUDE_PROJECT_DIR:-.}/.icm/skills" ]]; then
-  reg="$("$skills" --bare 2>/dev/null || true)"
-  if [[ -n "$reg" ]]; then
-    echo "Capability skills (.icm/skills/ — load a SKILL.md only when one of its triggers matches the work):"
-    printf '%s\n' "$reg"
-  fi
-fi
-
-intake="${CLAUDE_PROJECT_DIR:-.}/.icm/intake"
-[[ -d "$intake" ]] || exit 0
-
-open=0; legacy=0; triage=0
-lines=()
-
-# Epics: every directory except triage/ and _done/.
-for epic in "$intake"/*/; do
-  [[ -d "$epic" ]] || continue
-  name="$(basename "$epic")"
-  [[ "$name" == "triage" || "$name" == "_done" ]] && continue
-  n=0; next=""; next_seq=999999
-  for f in "$epic"*.md; do
-    [[ -e "$f" ]] || continue
-    [[ "$(basename "$f")" == "breakdown.md" ]] && continue
+# started <ticket> <branch> <stub>: an open stub with a branch, or a done stub on its branch.
+started() {
+  case "$3" in
+    */_done/*) [ "$2" = "$here" ] || return 0 ;;
+    *) [ -n "$refs" ] && grep -qxF -- "$2" <<<"$refs" || return 0 ;;
+  esac
+  started+="  $1 on branch $2"$'\n'
+}
+for d in "$intake"/*/; do
+  name="$(basename "$d")"
+  case "$name" in triage | setup | _done) continue ;; esac
+  n=0 next="" best=999999999
+  for f in "$d"*.md "$d"_done/*.md; do
+    slug="$(basename "$f" .md)"
+    [ -e "$f" ] && [ "$slug" != breakdown ] || continue
+    started "$name/$slug" "$slug" "$f"
+    case "$f" in */_done/*) continue ;; esac
     n=$((n + 1))
     seq="$(grep -m1 -E '^- *sequence:' "$f" 2>/dev/null | grep -oE '[0-9]+' | head -1 || true)"
     [[ -n "$seq" ]] || seq=999998
@@ -85,11 +58,17 @@ for f in "$intake"/[A-Z]*-[0-9]*.md; do
   [[ -e "$f" ]] || continue
   legacy=$((legacy + 1))
 done
-open=$((open + legacy))
-
-(( open > 0 )) || exit 0
-(( ${#lines[@]} > 0 )) && printf '%s\n' "${lines[@]}"
-(( triage > 0 )) && echo "  triage: $triage parked"
-(( legacy > 0 )) && echo "  legacy: $legacy unmigrated flat ticket(s)"
-echo "$open open stub(s) in .icm/intake/ — planning lives there, never a loose TODO.md."
+# A setup stub is a person's act, not a ticket: it counts apart from the total.
+for f in "$intake"/setup/*.md; do
+  [ -e "$f" ] || continue
+  acts+="${acts:+, }$(basename "$f" .md)"
+done
+[ "$total" -gt 0 ] || [ -n "$acts" ] || exit 0
+echo "The board of .icm/intake/ (read-only):"
+printf '%s' "$epics"
+[ "$t" -gt 0 ] && echo "  triage: $t open ($(printf '%s' "$lanes" | sort | uniq -c | awk '{printf "%s%s %s", s, $2, $1; s=", "}'))"
+[ -n "$acts" ] && echo "  setup: open acts for a person: $acts (.icm/intake/setup/)"
+[ -f "$intake/README.md" ] && awk '/^## /{p=($0=="## Order")} p && NF' "$intake/README.md"
+[ -n "$started" ] && printf 'Started tickets:\n%s' "$started"
+echo "$total open stubs in total. Planning lives in .icm/intake/, never in a loose TODO.md."
 exit 0

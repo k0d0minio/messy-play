@@ -67,18 +67,36 @@ p="$(printf '%.2000s' "$prompt" | tr '[:upper:]' '[:lower:]')"
 
 # --- layer 1: bare stage forms (deterministic file lookups, no heuristics) ---------------------
 
-# Where a slug lives, if anywhere. Prints the reason, or nothing.
-#   <stage> decides whether triage/ counts: lanes consume triage stubs; `new` and the spine never
-#   do. `_done/` is never searched (a spun-out stub has a run — found by the first two checks).
+# --- resolve_slug: where a slug lives, if anywhere ------------------------------------------------
+
+# resolve_slug <token> → returns 0 and sets $tier and $hits (the relative paths, one per line)
+# for the first tier with a hit. Tiers: open (an epic stub), triage (an open triage stub),
+# started (a stub in any _done/), shipped (a stub in a closed epic). `breakdown` is never a slug,
+# and a setup stub is never a ticket.
+tier=""; hits=""
 resolve_slug() {
-  local stage="$1" slug="$2" f
-  [ -f "$root/.icm/runs/$slug/run.md" ] && { printf 'run found in .icm/runs/%s/' "$slug"; return 0; }
-  [ -d "$root/$archive/$slug" ] && { printf 'archived run in %s/%s/' "$archive" "$slug"; return 0; }
-  case "$stage" in
-    bug|tweak|chore)
-      [ -f "$root/.icm/intake/triage/$slug.md" ] && { printf 'triage stub .icm/intake/triage/%s.md' "$slug"; return 0; } ;;
+  local tok="$1" ep="*" s="$1" f
+  case "$tok" in */*) ep="${tok%%/*}"; s="${tok#*/}" ;; esac
+  tier=""; hits=""
+  [ "$s" != "breakdown" ] || return 1
+  for f in "$intake"/$ep/"$s.md"; do
+    [ -f "$f" ] || continue
+    case "${f#"$intake"/}" in triage/*|setup/*|_done/*) continue ;; esac
+    hits="${hits:+$hits
+}${f#"$root"/}"
+  done
+  [ -z "$hits" ] || { tier=open; return 0; }
+  case "$ep" in
+    "*"|triage) [ -f "$intake/triage/$s.md" ] && { tier=triage; hits=".icm/intake/triage/$s.md"; return 0; } ;;
   esac
-  for f in "$root"/.icm/intake/*/"$slug.md"; do
+  for f in "$intake"/$ep/_done/"$s.md"; do
+    [ -f "$f" ] || continue
+    case "${f#"$intake"/}" in _done/*|setup/*) continue ;; esac
+    hits="${hits:+$hits
+}${f#"$root"/}"
+  done
+  [ -z "$hits" ] || { tier=started; return 0; }
+  for f in "$intake"/_done/$ep/"$s.md" "$intake"/_done/$ep/_done/"$s.md"; do
     [ -f "$f" ] || continue
     case "$f" in */triage/*) continue ;; esac
     printf 'intake stub %s' "${f#"$root"/}"; return 0
@@ -97,9 +115,32 @@ if [ "$bare" = "new" ]; then
 fi
 
 case "$first_word" in
-  # `scope <anything>` — Scope takes input, not a slug; the whole remainder is the source.
-  scope)
-    [ -n "$rest" ] && emit "[pipeline-router] Route: /pipeline scope \"<the input after 'scope'>\" (explicit stage verb — Scope records the source, settles it in session and cuts the intake batch). $route_tail"
+  # `new` → the next stub. `new <slug>` → that stub, or the list to ask from.
+  new)
+    if [ -z "$rest" ]; then
+      route "$loop § The loop, step 1: take the next stub in the order of .icm/intake/README.md § Order, then start it with .icm/scripts/new-run.sh (bare new)."
+    elif [ "$is_slug" -eq 1 ] && [ -z "$after" ]; then
+      if resolve_slug "$slug"; then
+        if many; then
+          route "two or more stubs carry the slug $slug: $(hit_list). Ask which one, then run .icm/scripts/new-run.sh <epic>/<slug> ($loop § The loop, step 2)."
+        fi
+        case "$tier" in
+          open) route "read the stub $hits, then run .icm/scripts/new-run.sh $(ticket_of) ($loop § The loop, step 2). On main, when the branch $(branch_of) exists, new-run.sh refuses: resume at step 0." ;;
+          triage)
+            lane="$(lane_of)"
+            route "the open triage stub $hits. Read .icm/lanes/${lane:-<its lane>}/CONTEXT.md, then run .icm/scripts/new-run.sh $(ticket_of) (the lane line of the stub)." ;;
+          started) route "$hits is started. Resume at $loop § The loop, step 0, on the branch $(branch_of). No branch and no pull request: it shipped. Say so." ;;
+          shipped) route "$hits is in a closed epic: it shipped. Start nothing. Say so." ;;
+        esac
+      elif [ "$named" -eq 1 ]; then
+        list="$(open_list)"; tab="$(printf '\t')"; names="${list%"$tab"*}"; total="${list##*"$tab"}"
+        if [ -n "$names" ]; then
+          route "no open stub named $slug. The first open stubs, P0 first, then the epic order ($((total < 5 ? total : 5)) of $total): $names. Ask which one. Start nothing before the answer."
+        else
+          route "no open stub named $slug, and no open stub at all. Say so. Start nothing."
+        fi
+      fi
+    fi
     ;;
   # (a) `<stage> <slug>` — exactly one kebab-case token after the verb. `revise` alone may carry
   #     text after the slug (the change to make); for every other verb trailing text is not a form.
