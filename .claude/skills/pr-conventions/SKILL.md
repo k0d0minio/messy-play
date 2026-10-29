@@ -16,26 +16,12 @@ working knowledge.
   own PR instead. icm-board's `today.md` and `Deal:` commits go straight to its `main` too.
 - Never rewrite history on a shared branch; never force-push `main`.
 
-## Ticket commits — straight to main, no PR
-
-A repo's ticket state (`.icm/intake/`) has **one home: `main`**, in icm-board and every
-client repo alike (D39 §8). The board reads `origin/main`, so **pushing is publishing** — an
-unpushed stub does not exist. Every ticket change outside a run — a cut, a move to `_done/`,
-a drop, an epic archive, Scope's front, a parked template change — takes this one shape:
-
-- **Where:** a worktree off `origin/main` (`git worktree add <scratch> origin/main`) — never
-  by moving a shared checkout off the branch it is on.
-- **Paths:** `.icm/intake/**` — plus `.icm/runs/<slug>/**` for Scope's front, and nothing
-  else. Before pushing, `git diff --name-only origin/main...HEAD` lists only those; anything
-  else → **STOP; never push it**, and say what strayed in. Code never rides a ticket commit.
-- **Message** `Plan: <one line>` · `Wrap: <one line>` · `Scope: <slug> — intake cut`.
-- **Push** `git push origin HEAD:main`. Rejected because `main` moved → `git pull --rebase
-  origin main` and push once more; still refused → report it and stop. Where a ruleset
-  guards `main`, the operator's admin bypass is what lets the push land — never
-  `--force`.
-
-No PR is opened for ticket state, and **no PR is ever merged by an agent** — code, lane and
-promotion PRs stay the operator's to merge. GitHub auto-merge is not used.
+- A ticket's branch is `<slug>` or `triage/<slug>`. `.icm/scripts/new-run.sh` cuts it on
+  `main`, or keeps the branch of the worktree it runs in. Do not cut a ticket branch by hand
+  (why: the script also moves the stub and opens the pull request · 2026-10-27).
+- `main` changes by pull request only. Do not commit to `main`. Do not push to `main`.
+- Do not rewrite the history of a pushed branch. Do not force push. A wrong commit gets a new
+  commit that fixes it.
 
 ## Committing
 
