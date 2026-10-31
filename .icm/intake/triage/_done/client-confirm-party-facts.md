@@ -35,3 +35,5 @@ apply the answers in one small PR on a `claude/` branch — change only what she
 or corrects, and keep the wording identical wherever the same fact appears
 (`components/party-packages.tsx`, `components/party-booking.tsx`,
 `components/booking.tsx`, `app/contact/page.tsx`).
+
+> Dropped: the 2026-10-31 rewrite removed the party, booking and contact pages, so none of these facts is stated on the site any more. Floriane still has to confirm them before any of that content returns (claude/single-page-landing, 2026-10-31).

@@ -28,3 +28,5 @@ material and keep it? Do not invent content either way. Separately, ask Floriane
 the six safety checklists under `app/resources/safety-checklists/` and confirm or correct
 every supervision, material and allergen line — those claims come from the client, never
 from a session. Apply whatever is decided in a small PR on a `claude/` branch.
+
+> Dropped: the 2026-10-31 rewrite deleted every resources page; there is no placeholder content left to replace (claude/single-page-landing, 2026-10-31).

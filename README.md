@@ -1,31 +1,31 @@
-# Messy play website
+# Happy Mess Makers
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+The one-page website for Happy Mess Makers, Floriane's messy-play sessions for children
+aged 6 months to 5 years across the Lisboa region. Live at https://happymessmakers.com.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/jamies-projects-144c4b6d/v0-messy-play-website)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/WpseXkkWwTb)
+## What is on the page
 
-## Overview
+- A tagline and a short summary of the business.
+- WhatsApp, phone and email links, all read from `lib/contact.ts`.
+- A contact form. It posts to `app/api/contact`, which emails the enquiry to Floriane
+  through [Resend](https://resend.com) and stores nothing.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+## Stack
 
-## Deployment
+Next.js 14 (App Router), TypeScript, Tailwind CSS 4, four shadcn primitives. Deployed on
+Vercel from this repository; every push to `main` goes to production.
 
-Your project is live at:
+## Environment
 
-**[https://vercel.com/jamies-projects-144c4b6d/v0-messy-play-website](https://vercel.com/jamies-projects-144c4b6d/v0-messy-play-website)**
+The names are in `.env.example`. The values live in Vercel.
 
-## Build your app
+| Name | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Sends the enquiry email. Without it the form answers 503 and points to WhatsApp. |
+| `CONTACT_FROM_EMAIL` | Sender address. Its domain must be verified in Resend. |
+| `CONTACT_TO_EMAIL` | Optional. Overrides the inbox, which defaults to the address in `lib/contact.ts`. |
 
-Continue building your app on:
+## Working on it
 
-**[https://v0.app/chat/projects/WpseXkkWwTb](https://v0.app/chat/projects/WpseXkkWwTb)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
-5. TEST TEST
+Read `AGENTS.md` first. CI is the source of truth: do not run `build`, `lint` or
+`typecheck` locally, push and read the Vercel check.
