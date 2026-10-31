@@ -1,6 +1,8 @@
 import { MessageCircle, Phone, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ContactForm } from "@/components/contact-form"
+import { AgeGroups } from "@/components/age-groups"
+import { Activities } from "@/components/activities"
 import { CONTACT } from "@/lib/contact"
 
 export default function HomePage() {
@@ -56,6 +58,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <AgeGroups />
+        <Activities />
 
         <section id="contact" className="py-16 sm:py-20 bg-primary/5 scroll-mt-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">

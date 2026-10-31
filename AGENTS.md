@@ -37,7 +37,7 @@ a session.
 
 | The task | Go to |
 |---|---|
-| The page, its copy and layout | [`app/page.tsx`](app/page.tsx) |
+| The page, its copy and layout | [`app/page.tsx`](app/page.tsx) · age cards in [`components/age-groups.tsx`](components/age-groups.tsx) · activity cards in [`components/activities.tsx`](components/activities.tsx) |
 | Metadata, fonts, analytics | [`app/layout.tsx`](app/layout.tsx) |
 | Phone number, WhatsApp link, email address | [`lib/contact.ts`](lib/contact.ts) — the one place they live |
 | The contact form (client) | [`components/contact-form.tsx`](components/contact-form.tsx) |
