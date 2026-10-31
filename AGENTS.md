@@ -5,58 +5,56 @@
 
 ## What this repo is
 
-**messy-play** — the website for **Happy Mess Makers**, messy-play experiences across the
-**Lisboa region**: mobile services, pop-up events and drop-off packages, developmentally
-focused, using natural and organic materials, for children **aged 6 months to 5 years**.
+**messy-play** — the website for **Happy Mess Makers**, Floriane's messy-play sessions for
+children **aged 6 months to 5 years** across the **Lisboa region**. Live at
+https://happymessmakers.com.
 
-Next.js (App Router) + TypeScript + Tailwind + shadcn-style primitives, deployed on Vercel.
-There is a small admin surface: `app/admin/` reads form submissions through
-`app/api/admin/submissions`, gated by `app/api/admin/auth`, and the public forms post to
-`app/api/forms/submit`.
+The site is one landing page: a tagline, a short summary, WhatsApp / phone / email links and
+a contact form. Next.js (App Router) + TypeScript + Tailwind + four shadcn primitives,
+deployed on Vercel. The form posts to `app/api/contact/`, which emails the enquiry to
+Floriane through Resend and stores nothing.
 
 ### Two things to know before changing anything
 
-1. **This repo is synced from [v0.app](https://v0.app).** Changes deployed from the v0 chat
-   are pushed *into* this repository automatically (project `WpseXkkWwTb`). A commit made
-   here can be overwritten by a later v0 deploy. Before doing substantial work, check with
-   Jamie whether the v0 link is still live — the safe change is a small, reviewed one.
-2. **Discovery has not happened yet.** [`DISCOVERY-PROMPT.md`](DISCOVERY-PROMPT.md) is a
-   ready-to-run interview that produces the project brief and phased plan, and it has not
-   been run — there is no brief and no `.icm/project.md`. Until it is, do not infer scope,
-   audience or priorities from the code: the pages present are a v0 first pass, not a
-   settled product.
+1. **The copy is a placeholder until Floriane confirms it.** Discovery has not been run
+   ([`DISCOVERY-PROMPT.md`](DISCOVERY-PROMPT.md) is the ready-to-run interview). The
+   facts on the page — age range, region, what a session is — were carried over from the
+   earlier v0 draft, not confirmed by the client. Do not add facts; raise them.
+2. **This repo was once synced from v0.app** (project `WpseXkkWwTb`). The 2026-10-31
+   rewrite replaced every v0 page. If a v0 deploy ever lands on `main` again, it will undo
+   that rewrite: check with Jamie before touching the v0 project.
 
 ## This site is about young children
 
-The audience is parents of children aged six months to five years, and the forms collect
-their details. Treat anything a parent submits as sensitive: never log it, never widen who
-can read it, and never add a third-party integration that would receive it without asking
-Jamie first. Safety, supervision, allergen and age-suitability claims come from the client
-and are never written, softened or inferred by a session.
+The audience is parents of children aged six months to five years, and the form collects
+their name, email, phone and message. Treat anything a parent submits as sensitive: never
+log it, never store it, never widen who receives it, and never add a third-party integration
+that would receive it without asking Jamie first. Safety, supervision, allergen and
+age-suitability claims come from the client and are never written, softened or inferred by
+a session.
 
 ## Routing — "if the task is… → go to…"
 
 | The task | Go to |
 |---|---|
-| Home page, metadata, global chrome | [`app/page.tsx`](app/page.tsx) · [`app/layout.tsx`](app/layout.tsx) |
-| The other pages | [`app/about/`](app/about/) · [`app/activities/`](app/activities/) · [`app/birthday-parties/`](app/birthday-parties/) · [`app/resources/`](app/resources/) |
-| A section's copy or layout | [`components/`](components/) — `hero` · `featured-activities` · `age-groups` · `our-mission` · `our-story` · `meet-the-team` · `booking` · `newsletter` · `contact-details` · `header` · `footer` |
-| Form submission | [`app/api/forms/submit/`](app/api/forms/submit/) |
-| The admin surface and its gate | [`app/admin/`](app/admin/) + [`app/api/admin/`](app/api/admin/) |
-| Theme tokens, global styles | [`app/globals.css`](app/globals.css) · [`styles/`](styles/) |
-| shadcn primitives | [`components/ui/`](components/ui/) |
+| The page, its copy and layout | [`app/page.tsx`](app/page.tsx) |
+| Metadata, fonts, analytics | [`app/layout.tsx`](app/layout.tsx) |
+| Phone number, WhatsApp link, email address | [`lib/contact.ts`](lib/contact.ts) — the one place they live |
+| The contact form (client) | [`components/contact-form.tsx`](components/contact-form.tsx) |
+| Sending the enquiry (Resend) | [`app/api/contact/route.ts`](app/api/contact/route.ts) · env names in [`.env.example`](.env.example) |
+| Theme tokens, global styles | [`app/globals.css`](app/globals.css) |
+| shadcn primitives | [`components/ui/`](components/ui/) — `button` · `input` · `label` · `textarea` |
 | Run discovery and produce the brief | [`DISCOVERY-PROMPT.md`](DISCOVERY-PROMPT.md) |
 | Plan or track work on this repo | [`.icm/intake/`](.icm/intake/) — epics and stubs, contract in its README |
+| Where the build runs | [`.icm/environments.md`](.icm/environments.md) |
 
 ## Standing rules
 
 - **Never invent a business fact.** Prices, packages, ages, locations, staff, allergen and
   safety statements come from the client. A visible placeholder is safer than a plausible
   invention — leave it and raise it.
-- **Parent-submitted data is sensitive.** Do not log it, widen access to it, or route it
-  through a new third party without asking first.
-- **Assume v0 can overwrite this repo.** Prefer small, self-contained commits; flag any
-  large refactor to Jamie first.
+- **Parent-submitted data is sensitive.** Do not log it, store it, widen access to it, or
+  route it through a new third party without asking first.
 - **CI is the source of truth.** Never run `build`/`lint`/`typecheck` locally — push and
   read the Vercel deployment check.
 - **Planning is tickets.** Any plan or backlog becomes stubs in `.icm/intake/`, never a

@@ -33,3 +33,5 @@ Read this stub, then `AGENTS.md`. Ask Jamie which way to go:
    Floriane on submission, and test it end to end on a preview deploy.
 
 Small PR on a `claude/` branch either way; CI is the verdict.
+
+> Done: retired. The 2026-10-31 rewrite deleted app/api/forms, app/api/admin, app/admin, lib/db.ts, lib/types.ts and the unused components, and dropped @vercel/postgres, react-hook-form, zod and sonner. The new form in app/api/contact emails Floriane through Resend and stores nothing (claude/single-page-landing, 2026-10-31).
