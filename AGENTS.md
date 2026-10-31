@@ -42,7 +42,8 @@ a session.
 | Phone number, WhatsApp link, email address | [`lib/contact.ts`](lib/contact.ts) — the one place they live |
 | The contact form (client) | [`components/contact-form.tsx`](components/contact-form.tsx) |
 | Sending the enquiry (Resend) | [`app/api/contact/route.ts`](app/api/contact/route.ts) · env names in [`.env.example`](.env.example) |
-| Theme tokens, global styles | [`app/globals.css`](app/globals.css) |
+| Theme tokens, global styles | [`app/globals.css`](app/globals.css) — brand paint colours from the logo (`--brand-*`) and the semantic tokens mapped onto them |
+| Logo, favicon | [`public/mark.webp`](public/mark.webp) (character mark, header and footer) · [`app/icon.png`](app/icon.png) · [`app/apple-icon.png`](app/apple-icon.png) |
 | shadcn primitives | [`components/ui/`](components/ui/) — `button` · `input` · `label` · `textarea` |
 | Run discovery and produce the brief | [`DISCOVERY-PROMPT.md`](DISCOVERY-PROMPT.md) |
 | Plan or track work on this repo | [`.icm/intake/`](.icm/intake/) — epics and stubs, contract in its README |
