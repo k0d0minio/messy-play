@@ -1,8 +1,17 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
+import { Nunito } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
+
+// Rounded, friendly and legible at small sizes: the closest system-free match to the
+// hand-painted letters in the logo without using a display face for body text.
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-nunito",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "Happy Mess Makers – Messy play in the Lisboa region",
@@ -17,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${GeistSans.variable}`}>
+      <body className={`font-sans ${nunito.variable}`}>
         {children}
         <Analytics />
       </body>
