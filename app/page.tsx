@@ -54,14 +54,14 @@ export default function HomePage() {
                   </Button>
                 </div>
               </div>
-              <div className="order-1 lg:order-2 flex justify-center">
-                <img
-                  src="/logo.webp"
-                  alt="Happy Mess Makers"
-                  width={1000}
-                  height={1364}
-                  className="w-56 sm:w-72 lg:w-[26rem] h-auto"
-                />
+              <div className="order-1 lg:order-2">
+                <div className="aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-brand-yellow/40 via-brand-pink/30 to-brand-sky/50 p-4 sm:p-6">
+                  <img
+                    src="/happy-child-enjoying-messy-play-with-colorful-pain.jpg"
+                    alt="A young child playing with colourful paint"
+                    className="w-full h-full object-cover rounded-2xl"
+                  />
+                </div>
               </div>
             </div>
           </div>
