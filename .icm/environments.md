@@ -6,5 +6,5 @@ projects from the git link of the repo, not from this file.
 | Environment | Address | Vercel project | Database | Moves on |
 |---|---|---|---|---|
 | Production | https://happymessmakers.com | `happymessmakers` | none | the promotion, on the operator's word |
-| UAT | <no UAT yet> | `happymessmakers` | none | each merge to main |
+| UAT | https://uat.happymessmakers.com | `happymessmakers` (custom environment `uat`) | none | each merge to main |
 | Preview | One for each pull request | `happymessmakers` | none | each push to the branch |
