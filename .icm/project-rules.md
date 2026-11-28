@@ -31,3 +31,8 @@ Keep it short. A rule that is true for all repos belongs in the blueprint, not h
   2026-11-28 are history in `.icm/archive/intake-markdown/`.
 - `.icm/local/` holds repo-owned pipeline items that are not in the blueprint v1:
   `scripts/worktree-setup.sh` (the dependency install of the legacy goose-task lane).
+- Setup items that do not apply (J, chat, 2026-11-28: "Record as N/A"):
+  - `gh.ruleset`: the repo is private on the GitHub free plan, which has no rulesets.
+  - `gh.turbo-cache`: the repo has no `turbo.json`.
+  - `ct.seed`, `ct.baxter`, `ct.seed-run`: the site has no accounts (see Checktest above).
+  `setup.sh` still lists them. None blocks.
