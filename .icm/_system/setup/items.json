@@ -258,7 +258,7 @@
   "owner": "J",
   "probe": [],
   "sec": "Request button",
-  "text": "Vercel `uat`: `BAXTER_REQUEST_ENV` = `uat` (not on production), and `BAXTER_REQUEST_GITHUB_TOKEN` and `BAXTER_REQUEST_GITHUB_REPO`."
+  "text": "Vercel `uat`: `BAXTER_REQUEST_ENV` = `uat` (not on production), and `BAXTER_REQUEST_LINEAR_API_KEY`. The label `requests.linear_label` exists in the team `JAM`."
  },
  {
   "act": "checktest-accounts.md",
@@ -293,6 +293,44 @@
   "probe": [],
   "sec": "Checktest",
   "text": "After the checktest signs up the admin account on UAT, run the seed one time. The UAT database address comes from the keyring of BAXTER for that one command. Never write it in a file."
+ },
+ {
+  "act": "",
+  "block": false,
+  "fix": "baxter_secret.sh set linear_api_key --account kodominio",
+  "id": "li.org",
+  "owner": "B",
+  "probe": [
+   "keyring",
+   "linear_api_key",
+   "kodominio"
+  ],
+  "sec": "Linear",
+  "text": "The org `kodominio` is in the keyring of BAXTER."
+ },
+ {
+  "act": "",
+  "block": false,
+  "fix": "set linear.writes to session in .icm/project.json",
+  "id": "li.writes",
+  "owner": "S",
+  "probe": [
+   "jq",
+   ".icm/project.json",
+   ".linear.writes == \"session\""
+  ],
+  "sec": "Linear",
+  "text": "`linear.writes` of `.icm/project.json` is `session`."
+ },
+ {
+  "act": "",
+  "block": false,
+  "fix": "write linear.states, then tick the item",
+  "id": "li.states",
+  "owner": "S",
+  "probe": [],
+  "sec": "Linear",
+  "text": "`linear.states` of `.icm/project.json`: the state names of the team `JAM`. An empty name: no state move at that event."
  },
  {
   "act": "",

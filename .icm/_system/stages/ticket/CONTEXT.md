@@ -9,8 +9,6 @@ no product code, makes no branch and opens no pull request. It does not start th
 ## Inputs
 - The operator's message: what is wrong or what is wanted.
 - `.icm/_system/rules/ticket.md`.
-- `.icm/_system/templates/stub-markdown.md`.
-- The names of the folders and files in `.icm/intake/`, to find a duplicate or an epic.
 - `.icm/project-rules.md`, only for the names of things.
 - `.icm/_system/features/requests.md`, when the words are the client's.
 
@@ -35,19 +33,13 @@ Do not read the product code. One search to confirm a name or a path is permitte
    Two to five criteria. Do not write how to build it. When the words are the client's
    (a mail, a meeting, a call), first write the client request
    (`features/requests.md`), and copy its AC lines: `<id>#AC-<n>: WHEN ...`.
-5. Choose the place: `.icm/intake/triage/` for work that stands alone, or the epic
-   folder that the operator names.
-6. Choose the slug: kebab-case, two to five words, the thing and the change. Stop if a
-   stub, a run or an archived run has that slug.
-7. Write `.icm/intake/<place>/<slug>.md` from the template: the title, `complexity`,
-   `lane`, Problem, Acceptance criteria, Questions. Do not commit it. `new-run.sh` takes the stub
-   onto the branch of its run.
-8. Stop with the stop report of `.icm/_system/rules/output.md`. Show the title, the lane
-   and the criteria. The operator's act: read the stub, then say the start command.
-   For a lane: `<lane> <place>/<slug>`. For `spine`: `new <place>/<slug>`.
+5. Write the draft in the chat: a title, the lane as a label, the problem, the
+   acceptance criteria, the questions. Write nothing in this repo. This stage does not write to Linear.
+6. Stop with the stop report of `.icm/_system/rules/output.md`. The operator's acts: file
+   the ticket in Linear, then say a start word with its key.
 
 ## Outputs
-- One stub file in `.icm/intake/`, not committed.
+- One ticket draft in the chat. No file.
 - No branch, no run folder, no pull request.
 
 ## Gates

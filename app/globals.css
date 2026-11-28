@@ -38,6 +38,17 @@
   --input: oklch(0.88 0.02 90);
   --ring: oklch(0.64 0.13 255 / 0.5);
   --radius: 1rem;
+
+  /* The BAXTER request button (UAT only): .icm/setup/request-button.md */
+  --baxter-accent: var(--brand-blue);
+  --baxter-accent-text: oklch(1 0 0);
+  --baxter-surface: var(--card);
+  --baxter-text: var(--foreground);
+  --baxter-muted: var(--muted-foreground);
+  --baxter-border: var(--border);
+  --baxter-font: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --baxter-heading-font: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --baxter-radius: var(--radius);
 }
 
 @theme inline {

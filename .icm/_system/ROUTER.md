@@ -7,7 +7,7 @@ blueprint. No hook stops the edit: the CI job `icm-check` refuses it. Tell the o
 of a fault in it. All other files in `.icm/` belong to this repo.
 
 ## Commands
-A command is a word and one ticket. A ticket is a stub path: `<epic>/<slug>` or `triage/<slug>`.
+A command is a word and one ticket. A ticket is a Linear key: `JAM-123`.
 
 | The operator says | Read and follow |
 |---|---|

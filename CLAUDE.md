@@ -22,8 +22,9 @@ wins.
 
 @.icm/_system/ROUTER.md
 
-The router has the commands, the stages and the lanes. A ticket is a markdown stub in
-`.icm/intake/`. The files below belong to this repo.
+The router has the commands, the stages and the lanes. A ticket is a Linear issue of the team
+`JAM`, project `messy-play`. The client's requests are JAM triage tickets with the label
+`source/client` (`.icm/_system/features/requests.md`). The files below belong to this repo.
 
 | You are asked to | Go to |
 |---|---|

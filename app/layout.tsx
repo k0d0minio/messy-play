@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Nunito } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { RequestButton } from "../.icm/_system/request-button/RequestButton"
 import "./globals.css"
 
 // Rounded, friendly and legible at small sizes: the closest system-free match to the
@@ -28,6 +29,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`font-sans ${nunito.variable}`}>
         {children}
+        <RequestButton />
         <Analytics />
       </body>
     </html>

@@ -15,3 +15,6 @@ The operator decides to drop each stub. A dropped stub gets the first line
 ## Order
 
 1. none — no stub here is planned work.
+
+> Archived (J, chat, 2026-11-28: "Archive them"). messy-play moved to Linear (team JAM,
+> project `messy-play`). These stubs are history only.

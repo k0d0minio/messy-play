@@ -46,7 +46,7 @@ a session.
 | Logo, favicon | [`public/mark.webp`](public/mark.webp) (character mark, header and footer) · [`app/icon.png`](app/icon.png) · [`app/apple-icon.png`](app/apple-icon.png) |
 | shadcn primitives | [`components/ui/`](components/ui/) — `button` · `input` · `label` · `textarea` |
 | Run discovery and produce the brief | [`DISCOVERY-PROMPT.md`](DISCOVERY-PROMPT.md) |
-| Plan or track work on this repo | [`.icm/intake/`](.icm/intake/) — epics and stubs, contract in its README |
+| Plan or track work on this repo | Linear, team `JAM`, project `messy-play` — rules in `.icm/_system/rules/ticket.md` |
 | Where the build runs | [`.icm/environments.md`](.icm/environments.md) |
 
 ## Standing rules
@@ -58,8 +58,7 @@ a session.
   route it through a new third party without asking first.
 - **CI is the source of truth.** Never run `build`/`lint`/`typecheck` locally — push and
   read the workflow `ci` and the Vercel deployment check.
-- **Planning is tickets.** Any plan or backlog becomes stubs in `.icm/intake/`, never a
-  loose `TODO.md`. A new stub reaches `main` in a pull request
-  (`.icm/_system/rules/ticket.md`).
+- **Planning is tickets.** Any plan or backlog becomes JAM tickets in the Linear project
+  `messy-play`, never a loose `TODO.md` (`.icm/_system/rules/ticket.md`).
 - **Gates are human checkboxes** — read them, never tick them.
 - **No secrets in git, ever.** Env vars only; flag any plaintext credential found.

@@ -6,12 +6,13 @@ A client request is what the client asked, in the client's words, with acceptanc
 criteria that a test can check. The request is the client's. A convention never replaces it.
 
 ## The store
-One file for each request: `.icm/requests/REQ-messy-play-<n>.md`, from
-`.icm/_system/templates/request.md`. `<n>` is the next free number. The request button
-writes the record, its capture `REQ-messy-play-<n>.capture.json` and its screenshot in one
-pull request of the branch `request/REQ-messy-play-<n>`. That pull request has only files
-of `.icm/requests/`. The operator merges it. A session that writes a request from the
-operator's words takes the file onto the branch of its run.
+One triage ticket in the Linear team `requests.linear_team` of `.icm/project.json` (and the
+project `requests.linear_project` when it has a value), with the label
+`requests.linear_label`. The env values `BAXTER_REQUEST_LINEAR_TEAM`, `_PROJECT` and
+`_LABELS` of the deployment replace these keys. The key of the ticket is the id of the request. The description
+has the field lines `- <field>: <value>` and the sections of
+`.icm/_system/templates/request.md`. The request button makes the ticket, with the
+capture and the screenshot as uploads.
 
 ## The record
 - Fields: `id`, `source` (`button`, `mail`, `meeting` or `call`), `date`, `page_url`,
@@ -23,8 +24,8 @@ operator's words takes the file onto the branch of its run.
   `AC-<n>: WHEN <trigger> [WHILE <state>] THE <page or element> SHALL <observable result>`.
   `WHEN`, `WHILE`, `THE` and `SHALL` are upper case. One line is one result that a test
   can see. The button writes `AC-1` from the form. At `specified`, make each line exact.
-- The check: `.icm/_system/scripts/check-request.sh <file>`. The job `icm-check` runs it on each
-  request file. Obey each `fault:` line.
+- The check: `.icm/_system/scripts/check-request.sh <file>`. For a Linear request, give
+  the description on stdin: `baxter_tool run linear get_issue ... | jq -r .result.description | check-request.sh -`. Obey each `fault:` line.
 
 ## One request, no second confirmation
 One client ask is one request. Do not ask the client to confirm each ticket again. When a
@@ -63,7 +64,8 @@ The request applies until the operator answers.
 
 A session never sets `accepted`. The checktest engine writes evidence only. It sets no
 status.
-A run changes `status:` and `conflicts:` of its requests on its own branch.
+Change the field line `- status:` of the description with the BAXTER Linear tool when
+`linear.writes` permits a write. Else put the change in `findings.md`.
 
 ## The request button
 One component and one API route, in `.icm/_system/request-button/`. A repo adds them as
