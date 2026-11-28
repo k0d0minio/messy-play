@@ -57,9 +57,9 @@ a session.
 - **Parent-submitted data is sensitive.** Do not log it, store it, widen access to it, or
   route it through a new third party without asking first.
 - **CI is the source of truth.** Never run `build`/`lint`/`typecheck` locally — push and
-  read the Vercel deployment check.
+  read the workflow `ci` and the Vercel deployment check.
 - **Planning is tickets.** Any plan or backlog becomes stubs in `.icm/intake/`, never a
-  loose `TODO.md`. Ticket-only commits go straight to `main`; everything else through a PR
-  on a `claude/` branch.
+  loose `TODO.md`. A new stub reaches `main` in a pull request
+  (`.icm/_system/rules/ticket.md`).
 - **Gates are human checkboxes** — read them, never tick them.
 - **No secrets in git, ever.** Env vars only; flag any plaintext credential found.
