@@ -1,13 +1,10 @@
-# Intake — the ticket backlog for this repo
+# Intake
 
-> This folder follows the estate-wide ticket standard (`.icm/intake/`, canonical spec:
-> `_system/contracts/TICKETS.md` in the Apps estate). One markdown ticket per unit of work,
-> named `MESSY-NNN-slug.md`; numbers are never reused. Each ticket carries an H1
-> (`# MESSY-NNN · Title`), a `Priority` row (`P0`/`P1`/`P2`), and a `## Prompt` section
-> that stands alone when pasted into a fresh Claude session at the repo root. Optional
-> `Status` row: `ready` → `today` → `in-progress` → `blocked` (missing = `ready`). Finished
-> tickets are `git mv`'d to `_done/` — the folder move is the state change. The admin
-> dashboard's Tickets board reads this folder from `main`.
+This folder belongs to the repo. The rules for it are in `.icm/_system/rules/ticket.md`.
+The client's own requests are not here: `.icm/_system/features/requests.md` says where they are.
 
-Any plan, backlog, or task list for this repo becomes tickets here — never a loose
-`TODO.md` or `BACKLOG.md` at the root.
+Linear is the source of the tickets. Nothing is in this folder before a spec is approved.
+
+- `tickets/<KEY>.md` — one stub for each ticket in work.
+- `_done/<KEY>.md` — the stub after the merge.
+

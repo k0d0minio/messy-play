@@ -1,0 +1,13 @@
+# Copier writes this file. Do not edit it. blueprint/bin/update-repo.sh reads it.
+code_build: all
+code_ci: node
+database: none
+default_branch: main
+language: en
+linear_org: kodominio
+linear_session_writes: true
+linear_team_key: JAM
+release_config: true
+slug: messy-play
+ticket_source: linear
+uat: true
